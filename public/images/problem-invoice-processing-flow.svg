@@ -1,0 +1,67 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Invoice processing workflow dashboard</title>
+  <desc id="desc">A simplified OCR workflow showing invoice intake, extracted fields, and accounting sync status.</desc>
+  <defs>
+    <linearGradient id="bg" x1="90" y1="50" x2="878" y2="676" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EAF2F8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#bg)"/>
+  <circle cx="848" cy="98" r="90" fill="#DCFCE7" opacity="0.42"/>
+  <circle cx="118" cy="638" r="104" fill="#D9E2EC" opacity="0.52"/>
+
+  <g transform="matrix(1.015 0 0 1.02 -7.17 -9.44)">
+
+  <rect x="78" y="72" width="804" height="580" rx="28" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2"/>
+  <rect x="78" y="72" width="804" height="92" rx="28" fill="#102A43"/>
+  <rect x="78" y="136" width="804" height="28" fill="#102A43"/>
+
+  <text x="114" y="130" fill="#FFFFFF" font-size="34" font-family="Inter, Arial, sans-serif" font-weight="700">Invoice Processing Flow</text>
+
+  <rect x="112" y="196" width="216" height="334" rx="18" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="136" y="236" fill="#486581" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">1. Incoming</text>
+
+  <rect x="132" y="254" width="176" height="78" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="146" y="284" fill="#243B53" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600">SupplierA_10244</text>
+  <text x="146" y="312" fill="#627D98" font-size="15" font-family="Inter, Arial, sans-serif">Queued now</text>
+
+  <rect x="132" y="344" width="176" height="78" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="146" y="374" fill="#243B53" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600">SupplierB_77811</text>
+  <text x="146" y="402" fill="#627D98" font-size="15" font-family="Inter, Arial, sans-serif">Queued 3m ago</text>
+
+  <path d="M340 362H382" stroke="#9FB3C8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M370 349L386 362L370 375" stroke="#9FB3C8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="400" y="196" width="250" height="334" rx="18" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="424" y="236" fill="#486581" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">2. OCR and mapping</text>
+
+  <rect x="422" y="258" width="206" height="118" rx="12" fill="#E8F5EC" stroke="#BBF7D0"/>
+  <text x="440" y="294" fill="#166534" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Supplier: A</text>
+  <text x="440" y="326" fill="#166534" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Invoice ID: 10244</text>
+  <text x="440" y="358" fill="#166534" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Confidence: 98.4%</text>
+
+  <rect x="422" y="392" width="206" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="440" y="426" fill="#243B53" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Line matches: 39 / 39</text>
+  <text x="440" y="456" fill="#627D98" font-size="15" font-family="Inter, Arial, sans-serif">2L Milk -> SKU 12211</text>
+  <text x="440" y="482" fill="#627D98" font-size="15" font-family="Inter, Arial, sans-serif">Coffee -> SKU 18294</text>
+
+  <path d="M662 362H704" stroke="#9FB3C8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M692 349L708 362L692 375" stroke="#9FB3C8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="722" y="196" width="126" height="334" rx="18" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="742" y="236" fill="#486581" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">3. Sync</text>
+
+  <rect x="738" y="258" width="94" height="112" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="752" y="304" fill="#243B53" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Xero</text>
+  <text x="748" y="334" fill="#627D98" font-size="14" font-family="Inter, Arial, sans-serif">Ready</text>
+
+  <rect x="738" y="388" width="94" height="118" rx="12" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="748" y="434" fill="#166534" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Done</text>
+  <text x="748" y="462" fill="#166534" font-size="14" font-family="Inter, Arial, sans-serif">4 files</text>
+
+  <rect x="112" y="550" width="736" height="74" rx="16" fill="#102A43"/>
+  <text x="140" y="598" fill="#FFFFFF" font-size="27" font-family="Inter, Arial, sans-serif" font-weight="700">Manual keying reduced by 80% this week</text>
+  </g>
+</svg>

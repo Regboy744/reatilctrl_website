@@ -1,0 +1,54 @@
+---
+/**
+ * Wraps a grid of cards and adds a 3D tilt-on-hover effect.
+ * Apply to a parent container — all direct children become tilt targets.
+ */
+interface Props {
+  class?: string
+  /** Max tilt angle in degrees */
+  maxTilt?: number
+}
+
+const { class: className = '', maxTilt = 6 } = Astro.props
+---
+
+<div class={className} data-tilt-container data-max-tilt={maxTilt}>
+  <slot />
+</div>
+
+<script>
+  function initTiltCards() {
+    const containers = document.querySelectorAll<HTMLElement>('[data-tilt-container]')
+
+    containers.forEach((container) => {
+      const maxTilt = parseFloat(container.dataset.maxTilt || '6')
+      const cards = container.children
+
+      Array.from(cards).forEach((card) => {
+        const el = card as HTMLElement
+        el.style.transition = 'transform 0.35s cubic-bezier(0.03,0.98,0.52,0.99)'
+        el.style.transformStyle = 'preserve-3d'
+        el.style.willChange = 'transform'
+
+        el.addEventListener('mousemove', (e: MouseEvent) => {
+          const rect = el.getBoundingClientRect()
+          const x = (e.clientX - rect.left) / rect.width
+          const y = (e.clientY - rect.top) / rect.height
+          const rotateX = (0.5 - y) * maxTilt
+          const rotateY = (x - 0.5) * maxTilt
+
+          el.style.transition = 'transform 0.1s ease-out'
+          el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`
+        })
+
+        el.addEventListener('mouseleave', () => {
+          el.style.transition = 'transform 0.35s cubic-bezier(0.03,0.98,0.52,0.99)'
+          el.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale3d(1, 1, 1)'
+        })
+      })
+    })
+  }
+
+  initTiltCards()
+  document.addEventListener('astro:after-swap', initTiltCards)
+</script>

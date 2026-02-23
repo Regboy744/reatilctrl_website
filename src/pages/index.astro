@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import HomeHero from '../components/sections/HomeHero.astro'
+import ProblemStatement from '../components/sections/ProblemStatement.astro'
+import SolutionGrid from '../components/sections/SolutionGrid.astro'
+import Stats from '../components/sections/Stats.astro'
+import LogoBanner from '../components/sections/LogoBanner.astro'
+import Testimonials from '../components/sections/Testimonials.astro'
+import CTA from '../components/layout/CTA.astro'
+import ScrollReveal from '../components/interactive/ScrollReveal.astro'
+---
+
+<BaseLayout title="Take Control of Your Retail Margins">
+  <HomeHero />
+
+  <ProblemStatement />
+
+  <ScrollReveal>
+    <SolutionGrid />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <Stats />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <LogoBanner />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <Testimonials />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <CTA />
+  </ScrollReveal>
+</BaseLayout>

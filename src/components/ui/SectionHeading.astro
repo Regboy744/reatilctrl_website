@@ -1,0 +1,27 @@
+---
+interface Props {
+  label?: string
+  title: string
+  subtitle?: string
+  align?: 'left' | 'center'
+  dark?: boolean
+}
+
+const { label, title, subtitle, align = 'center', dark = false } = Astro.props
+---
+
+<div class:list={['mb-12', align === 'center' && 'text-center']}>
+  {label && (
+    <p class:list={['mb-3 text-sm font-semibold uppercase tracking-wider', dark ? 'text-green-400' : 'text-green-600']}>
+      {label}
+    </p>
+  )}
+  <h2 class:list={['text-3xl font-bold tracking-tight sm:text-4xl', dark ? 'text-white' : 'text-navy-900']}>
+    {title}
+  </h2>
+  {subtitle && (
+    <p class:list={['mt-4 max-w-2xl text-lg', align === 'center' && 'mx-auto', dark ? 'text-navy-300' : 'text-navy-600']}>
+      {subtitle}
+    </p>
+  )}
+</div>

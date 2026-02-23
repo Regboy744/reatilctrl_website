@@ -1,0 +1,132 @@
+---
+import Button from '../ui/Button.astro'
+import VideoModal from '../interactive/VideoModal.vue'
+
+interface Props {
+  vimeoId?: string
+}
+
+const { vimeoId = '' } = Astro.props
+---
+
+<section data-hero class="relative py-6 lg:py-7 xl:py-9">
+  <div class="mx-auto w-full px-7 lg:px-8">
+    <div class="hero-gradient relative overflow-hidden rounded-[2rem] border border-navy-800/70 px-7 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-40 xl:py-12">
+      <!-- Dot grid overlay -->
+      <div class="hero-dot-grid pointer-events-none absolute inset-0" />
+
+      <!-- Floating orbs (animated) -->
+      <div
+        class="hero-orb pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full opacity-[0.07]"
+        style="background: radial-gradient(circle, var(--color-green-500), transparent 70%); animation: float1 8s ease-in-out infinite;"
+      />
+      <div
+        class="hero-orb pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full opacity-[0.05]"
+        style="background: radial-gradient(circle, var(--color-green-400), transparent 70%); animation: float2 10s ease-in-out infinite;"
+      />
+      <div
+        class="hero-orb pointer-events-none absolute top-1/3 right-1/4 h-64 w-64 rounded-full opacity-[0.04]"
+        style="background: radial-gradient(circle, var(--color-green-300), transparent 70%); animation: float1 14s ease-in-out infinite reverse;"
+      />
+
+      <!-- Content -->
+      <div class="relative z-10">
+        <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-16 xl:gap-20">
+      <!-- Left: text content -->
+          <div>
+        <!-- Badge -->
+            <div class="anim-fade-in-down">
+              <span
+                class="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-green-400"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-green-400" />
+                For Irish Retailers
+              </span>
+            </div>
+
+        <!-- Headline -->
+            <h1
+              class="anim-fade-in-up anim-delay-100 mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl"
+            >
+              Stop Losing Money
+              <span class="relative">
+                <span class="relative z-10">on Every Order.</span>
+                <!-- Underline accent -->
+                <span
+                  class="absolute -bottom-1 left-0 -z-0 h-3 w-full bg-green-500/20 sm:-bottom-1.5 sm:h-4"
+                  style="border-radius: 2px;"
+                />
+              </span>
+            </h1>
+
+        <!-- Subtitle -->
+            <p
+              class="anim-fade-in-up anim-delay-200 mt-6 max-w-lg text-lg leading-relaxed text-navy-300 sm:text-xl"
+            >
+              Retail Ctrl automates supplier price comparison, invoice processing,
+              and selling price management — so you keep more of every euro.
+            </p>
+
+        <!-- CTAs -->
+            <div
+              class="anim-fade-in-up anim-delay-300 mt-8 flex flex-wrap items-center gap-4"
+            >
+              <Button href="/contact" variant="primary" size="lg">
+                Book a Free Consultation
+              </Button>
+              <a
+                href="/solutions"
+                class="group inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-navy-300 transition-colors hover:text-white"
+              >
+                See All Solutions
+                <svg
+                  class="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+            </div>
+
+        <!-- Social proof -->
+            <div class="anim-fade-in anim-delay-500 mt-10 flex items-center gap-4">
+              <div class="flex -space-x-2">
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy-900 bg-green-600 text-xs font-bold text-white"
+                >
+                  C
+                </div>
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy-900 bg-navy-700 text-xs font-bold text-white"
+                >
+                  S
+                </div>
+                <div
+                  class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy-900 bg-green-700 text-xs font-bold text-white"
+                >
+                  M
+                </div>
+              </div>
+              <div class="text-sm text-navy-400">
+                <span class="font-semibold text-navy-200">Trusted by retail groups</span>
+                saving 6-7 figures annually
+              </div>
+            </div>
+          </div>
+
+      <!-- Right: video thumbnail -->
+          <div class="anim-scale-in anim-delay-200 lg:ml-auto lg:w-[90%] xl:w-[86%]">
+            <VideoModal client:visible vimeoId={vimeoId} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

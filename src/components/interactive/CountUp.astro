@@ -1,0 +1,72 @@
+---
+/**
+ * Animates a number counting up when it scrolls into view.
+ * Handles values like "80%", "30K+", "6-7", "100%", "$5M"
+ */
+interface Props {
+  value: string
+  class?: string
+  duration?: number
+}
+
+const { value, class: className = '', duration = 1800 } = Astro.props
+---
+
+<span
+  class={className}
+  data-countup
+  data-value={value}
+  data-duration={duration}
+>
+  {value}
+</span>
+
+<script>
+  function initCountUp() {
+    const els = document.querySelectorAll<HTMLElement>('[data-countup]')
+    if (!els.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          observer.unobserve(entry.target)
+
+          const el = entry.target as HTMLElement
+          const raw = el.dataset.value || ''
+          const duration = parseInt(el.dataset.duration || '1800', 10)
+
+          // Parse: extract leading number, suffix, prefix
+          const match = raw.match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*?)$/)
+          if (!match) return // non-numeric like "6-7", leave as-is and just fade in
+          
+          const prefix = match[1]
+          const target = parseFloat(match[2])
+          const suffix = match[3]
+          const isInt = !match[2].includes('.')
+
+          const start = performance.now()
+          function tick(now: number) {
+            const elapsed = now - start
+            const progress = Math.min(elapsed / duration, 1)
+            // ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3)
+            const current = eased * target
+
+            el.textContent = prefix + (isInt ? Math.round(current).toString() : current.toFixed(1)) + suffix
+
+            if (progress < 1) requestAnimationFrame(tick)
+          }
+
+          requestAnimationFrame(tick)
+        })
+      },
+      { threshold: 0.3 }
+    )
+
+    els.forEach((el) => observer.observe(el))
+  }
+
+  initCountUp()
+  document.addEventListener('astro:after-swap', initCountUp)
+</script>

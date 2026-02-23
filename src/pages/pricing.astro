@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import PricingTable from '../components/sections/PricingTable.astro'
+import CTA from '../components/layout/CTA.astro'
+import SavingsCalculator from '../components/interactive/SavingsCalculator.vue'
+import ScrollReveal from '../components/interactive/ScrollReveal.astro'
+---
+
+<BaseLayout
+  title="Pricing"
+  description="Flexible pricing plans that scale with your business. Every plan pays for itself."
+>
+  <Hero
+    title="Plans That Pay for Themselves"
+    subtitle="The savings from Retail Ctrl dwarf the cost of using it. Choose the plan that fits your group, and start seeing returns immediately."
+  />
+
+  <PricingTable />
+
+  <!-- FAQ -->
+  <section class="bg-navy-50 py-20 lg:py-28">
+    <div class="mx-auto max-w-3xl px-6">
+      <h2 class="mb-12 text-center text-3xl font-bold text-navy-900">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-lg font-semibold text-navy-900">
+            Why is pricing custom?
+          </h3>
+          <p class="mt-2 text-navy-600">
+            Because a 3-store group and a 15-store group have very different
+            needs and volumes. We tailor the price to your size so you're never
+            paying for more than you need — and the ROI is always clear.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-navy-900">
+            How quickly will I see a return?
+          </h3>
+          <p class="mt-2 text-navy-600">
+            Most clients see measurable savings within the first month.
+            Procurement Automation alone typically pays for the entire
+            subscription many times over.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-navy-900">
+            Can I start with one solution and add more later?
+          </h3>
+          <p class="mt-2 text-navy-600">
+            Yes. Many clients start with Procurement Automation or Invoice
+            Processing, see the results, and then add Price Management or Price
+            Change Automation. The platform is modular by design.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-navy-900">
+            What suppliers do you support?
+          </h3>
+          <p class="mt-2 text-navy-600">
+            We currently support Musgrave (Centra, SuperValu), Barry Group,
+            Savage, and O'Reilly. Additional suppliers can be added based on
+            your requirements.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-navy-900">
+            Is there a contract or minimum commitment?
+          </h3>
+          <p class="mt-2 text-navy-600">
+            We offer flexible terms. Talk to us about what works for your
+            business — we're confident the results will speak for themselves.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Savings Calculator -->
+  <ScrollReveal>
+    <section class="py-20 lg:py-28">
+      <div class="mx-auto max-w-3xl px-6">
+        <SavingsCalculator client:visible />
+      </div>
+    </section>
+  </ScrollReveal>
+
+  <CTA
+    title="Let's talk numbers."
+    subtitle="Book a call and we'll give you a tailored quote based on your group size and requirements."
+    buttonLabel="Get a Quote"
+  />
+</BaseLayout>

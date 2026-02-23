@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Hero from '../../components/sections/Hero.astro'
+import Card from '../../components/ui/Card.astro'
+import Badge from '../../components/ui/Badge.astro'
+import CTA from '../../components/layout/CTA.astro'
+import TiltCard from '../../components/interactive/TiltCard.astro'
+
+const solutions = (await getCollection('solutions')).sort(
+  (a, b) => a.data.order - b.data.order
+)
+---
+
+<BaseLayout
+  title="Solutions"
+  description="Procurement automation, price management, invoice processing, and more — purpose-built for Irish retailers."
+>
+  <Hero
+    title="Solutions Built for Retail"
+    subtitle="Every tool is designed to solve a specific problem that costs you money. Most clients use several together for maximum impact."
+    cta={{ label: 'Book a Demo', href: '/contact' }}
+  />
+
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6">
+      <TiltCard class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          solutions.map((solution) => (
+            <Card
+              href={`/solutions/${solution.id}`}
+              class="flex flex-col"
+            >
+              <Badge variant="green" class="mb-4 self-start">
+                SaaS
+              </Badge>
+              <h3 class="text-xl font-bold text-navy-900">
+                {solution.data.title}
+              </h3>
+              <p class="mt-1 text-sm font-medium text-green-600">
+                {solution.data.tagline}
+              </p>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-navy-600">
+                {solution.data.summary}
+              </p>
+              <div class="mt-6 flex items-center justify-between border-t border-navy-100 pt-4">
+                <div>
+                  <p class="text-2xl font-bold text-navy-900">
+                    {solution.data.resultStat}
+                  </p>
+                  <p class="text-xs text-navy-500">Typical result</p>
+                </div>
+                <span class="inline-flex items-center gap-1 text-sm font-semibold text-green-600 transition-transform group-hover:translate-x-1">
+                  Learn more &rarr;
+                </span>
+              </div>
+            </Card>
+          ))
+        }
+      </TiltCard>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

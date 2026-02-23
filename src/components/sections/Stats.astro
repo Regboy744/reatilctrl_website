@@ -1,0 +1,123 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro'
+import CountUp from '../interactive/CountUp.astro'
+
+interface Stat {
+  value: string
+  label: string
+  iconAsset: string
+  tone: {
+    tile: string
+    glow: string
+  }
+}
+
+interface Props {
+  stats?: Stat[]
+}
+
+const defaultStats: Stat[] = [
+  {
+    value: '6-7',
+    label: 'Figure Savings Per Year',
+    iconAsset: '/images/icons/dollar.svg',
+    tone: {
+      tile: 'from-emerald-100 via-white to-green-50',
+      glow: 'bg-emerald-400/40',
+    },
+  },
+  {
+    value: '30K+',
+    label: 'Products Compared Daily',
+    iconAsset: '/images/icons/selling.svg',
+    tone: {
+      tile: 'from-sky-100 via-white to-cyan-50',
+      glow: 'bg-sky-400/40',
+    },
+  },
+  {
+    value: '80%',
+    label: 'Less Time on Invoices',
+    iconAsset: '/images/icons/document.svg',
+    tone: {
+      tile: 'from-violet-100 via-white to-fuchsia-50',
+      glow: 'bg-violet-400/35',
+    },
+  },
+  {
+    value: '100%',
+    label: 'Price Accuracy Across Stores',
+    iconAsset: '/images/icons/equality.svg',
+    tone: {
+      tile: 'from-teal-100 via-white to-cyan-50',
+      glow: 'bg-teal-400/35',
+    },
+  },
+]
+
+const { stats = defaultStats } = Astro.props
+---
+
+<section class="relative py-6 lg:py-8 xl:py-9">
+  <div class="mx-auto w-full px-7 lg:px-8">
+    <div class="hero-gradient relative overflow-hidden rounded-[2rem] border border-navy-800/90 px-7 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-14 xl:py-12">
+      <div class="hero-dot-grid pointer-events-none absolute inset-0" />
+      <div
+        class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-[0.08]"
+        style="background: radial-gradient(circle, var(--color-green-400), transparent 70%);"
+      />
+      <div
+        class="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full opacity-[0.08]"
+        style="background: radial-gradient(circle, var(--color-green-300), transparent 70%);"
+      />
+
+      <div class="relative z-10">
+        <SectionHeading
+          title="Results That Speak for Themselves"
+          subtitle="Typical client outcomes from the first rollout period. Final impact depends on your store count and purchase volume."
+          dark
+        />
+
+        <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {
+            stats.map((stat) => (
+              <article class="text-center">
+                <div class="relative mx-auto w-max">
+                  <div
+                    class:list={[
+                      'pointer-events-none absolute -inset-1.5 rounded-full blur-lg opacity-70',
+                      stat.tone.glow,
+                    ]}
+                    aria-hidden="true"
+                  />
+                  <div
+                    class:list={[
+                      'relative flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-gradient-to-br shadow-sm',
+                      stat.tone.tile,
+                    ]}
+                  >
+                    <img
+                      src={stat.iconAsset}
+                      alt=""
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-5 w-5 opacity-85"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <CountUp value={stat.value} class="block text-4xl font-extrabold tracking-tight text-white sm:text-[2.5rem]" />
+                  <p class="mx-auto mt-2 max-w-[17ch] text-sm font-medium leading-relaxed text-navy-200">{stat.label}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

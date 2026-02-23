@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import ContactForm from '../components/interactive/ContactForm.vue'
+import ScrollReveal from '../components/interactive/ScrollReveal.astro'
+---
+
+<BaseLayout
+  title="Contact"
+  description="Book a free consultation with Retail Ctrl. Find out how much your stores could save."
+>
+  <Hero
+    title="Let's Talk"
+    subtitle="Book a free consultation. No commitment, no hard sell — just a clear conversation about what we can do for your business."
+  />
+
+  <ScrollReveal>
+    <section class="py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="grid gap-16 lg:grid-cols-5">
+        <!-- Form -->
+        <div class="lg:col-span-3">
+          <h2 class="mb-2 text-2xl font-bold text-navy-900">
+            Get in Touch
+          </h2>
+          <p class="mb-8 text-navy-600">
+            Fill in the form and we'll get back to you within 24 hours. Or
+            use the contact details on the right to reach us directly.
+          </p>
+          <ContactForm client:visible />
+        </div>
+
+        <!-- Contact info -->
+        <div class="lg:col-span-2">
+          <div class="rounded-xl border border-navy-100 bg-navy-50 p-8">
+            <h3 class="text-lg font-semibold text-navy-900">
+              Contact Details
+            </h3>
+
+            <div class="mt-6 space-y-6">
+              <div>
+                <p class="text-sm font-medium text-navy-500">Email</p>
+                <a
+                  href="mailto:info@retailctrl.com"
+                  class="mt-1 text-navy-900 transition-colors hover:text-green-600"
+                >
+                  info@retailctrl.com
+                </a>
+              </div>
+
+              <div>
+                <p class="text-sm font-medium text-navy-500">Based in</p>
+                <p class="mt-1 text-navy-900">Ireland</p>
+              </div>
+
+              <div>
+                <p class="text-sm font-medium text-navy-500">Working hours</p>
+                <p class="mt-1 text-navy-900">
+                  Monday - Friday, 9:00 - 18:00
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-8 border-t border-navy-200 pt-6">
+              <h3 class="text-lg font-semibold text-navy-900">
+                What Happens Next?
+              </h3>
+              <ol class="mt-4 space-y-3">
+                <li class="flex gap-3 text-sm text-navy-700">
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700"
+                  >
+                    1
+                  </span>
+                  We review your message and prepare for the call.
+                </li>
+                <li class="flex gap-3 text-sm text-navy-700">
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700"
+                  >
+                    2
+                  </span>
+                  We schedule a 30-minute consultation at your convenience.
+                </li>
+                <li class="flex gap-3 text-sm text-navy-700">
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700"
+                  >
+                    3
+                  </span>
+                  We show you the platform and give you a tailored savings estimate.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </ScrollReveal>
+
+</BaseLayout>

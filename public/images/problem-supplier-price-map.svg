@@ -1,0 +1,53 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Supplier price comparison dashboard</title>
+  <desc id="desc">A simplified retail dashboard that compares supplier costs and highlights the lowest price for each product.</desc>
+  <defs>
+    <linearGradient id="bg" x1="96" y1="48" x2="892" y2="684" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#EAF2F8"/>
+    </linearGradient>
+    <linearGradient id="window" x1="72" y1="64" x2="888" y2="656" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F9FBFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#bg)"/>
+  <circle cx="126" cy="92" r="104" fill="#DCFCE7" opacity="0.46"/>
+  <circle cx="860" cy="632" r="132" fill="#D9E2EC" opacity="0.5"/>
+
+  <rect x="72" y="64" width="816" height="592" rx="28" fill="url(#window)" stroke="#D9E2EC" stroke-width="2"/>
+  <rect x="72" y="64" width="816" height="92" rx="28" fill="#102A43"/>
+  <rect x="72" y="128" width="816" height="28" fill="#102A43"/>
+
+  <text x="108" y="122" fill="#FFFFFF" font-size="34" font-family="Inter, Arial, sans-serif" font-weight="700">Supplier Price Map</text>
+
+  <text x="108" y="206" fill="#486581" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Product</text>
+  <text x="430" y="206" fill="#486581" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Supplier A</text>
+  <text x="594" y="206" fill="#486581" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Supplier B</text>
+  <text x="734" y="206" fill="#486581" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Best</text>
+
+  <rect x="100" y="228" width="760" height="96" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="124" y="287" fill="#243B53" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="600">2L Milk</text>
+  <text x="442" y="287" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">1.48</text>
+  <text x="606" y="287" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">1.44</text>
+  <rect x="726" y="248" width="118" height="56" rx="12" fill="#DCFCE7"/>
+  <text x="754" y="284" fill="#166534" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="700">1.44</text>
+
+  <rect x="100" y="338" width="760" height="96" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="124" y="397" fill="#243B53" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="600">Pasta 500g</text>
+  <text x="442" y="397" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">0.99</text>
+  <text x="606" y="397" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">1.08</text>
+  <rect x="726" y="358" width="118" height="56" rx="12" fill="#DCFCE7"/>
+  <text x="754" y="394" fill="#166534" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="700">0.99</text>
+
+  <rect x="100" y="448" width="760" height="96" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="124" y="507" fill="#243B53" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="600">Coffee 200g</text>
+  <text x="442" y="507" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">3.74</text>
+  <text x="606" y="507" fill="#627D98" font-size="24" font-family="Inter, Arial, sans-serif">3.58</text>
+  <rect x="726" y="468" width="118" height="56" rx="12" fill="#DCFCE7"/>
+  <text x="754" y="504" fill="#166534" font-size="24" font-family="Inter, Arial, sans-serif" font-weight="700">3.58</text>
+
+  <rect x="100" y="568" width="760" height="64" rx="16" fill="#102A43"/>
+  <text x="132" y="610" fill="#FFFFFF" font-size="26" font-family="Inter, Arial, sans-serif" font-weight="700">Potential monthly savings: 12,480</text>
+</svg>

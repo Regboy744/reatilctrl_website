@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Hero from '../../components/sections/Hero.astro'
+import Card from '../../components/ui/Card.astro'
+import Badge from '../../components/ui/Badge.astro'
+import CTA from '../../components/layout/CTA.astro'
+import TiltCard from '../../components/interactive/TiltCard.astro'
+
+const services = (await getCollection('services')).sort(
+  (a, b) => a.data.order - b.data.order
+)
+---
+
+<BaseLayout
+  title="Services"
+  description="Retail consulting, data analytics, systems integration, and custom software development for independent retailers."
+>
+  <Hero
+    title="Expert Services for Retail"
+    subtitle="From data analytics to custom software — hands-on expertise to solve the problems that software alone cannot."
+    cta={{ label: 'Get in Touch', href: '/contact' }}
+  />
+
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6">
+      <TiltCard class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <Card
+              href={`/services/${service.id}`}
+              class="flex flex-col"
+            >
+              <Badge variant="navy" class="mb-4 self-start">
+                Service
+              </Badge>
+              <h3 class="text-xl font-bold text-navy-900">
+                {service.data.title}
+              </h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-navy-600">
+                {service.data.summary}
+              </p>
+              <p class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-600 transition-transform group-hover:translate-x-1">
+                Learn more &rarr;
+              </p>
+            </Card>
+          ))
+        }
+      </TiltCard>
+    </div>
+  </section>
+
+  <CTA
+    title="Need something specific?"
+    subtitle="Every retail business is different. Let's talk about what you need."
+  />
+</BaseLayout>

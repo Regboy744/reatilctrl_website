@@ -1,0 +1,59 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Group visibility board dashboard</title>
+  <desc id="desc">A simplified multi-store dashboard showing margin health, stores at risk, and priority actions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="94" y1="44" x2="884" y2="678" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FAFE"/>
+      <stop offset="1" stop-color="#EAF2F8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#bg)"/>
+  <circle cx="846" cy="102" r="92" fill="#DCFCE7" opacity="0.45"/>
+  <circle cx="126" cy="640" r="106" fill="#D9E2EC" opacity="0.5"/>
+
+  <g transform="matrix(1.01 0 0 1.02 -4.76 -9.44)">
+
+  <rect x="76" y="72" width="808" height="580" rx="28" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2"/>
+  <rect x="76" y="72" width="808" height="92" rx="28" fill="#102A43"/>
+  <rect x="76" y="136" width="808" height="28" fill="#102A43"/>
+
+  <text x="112" y="130" fill="#FFFFFF" font-size="34" font-family="Inter, Arial, sans-serif" font-weight="700">Group Visibility Board</text>
+
+  <rect x="112" y="196" width="238" height="124" rx="16" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="136" y="236" fill="#166534" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Average gross margin</text>
+  <text x="136" y="292" fill="#14532D" font-size="50" font-family="Inter, Arial, sans-serif" font-weight="800">27.8%</text>
+
+  <rect x="362" y="196" width="238" height="124" rx="16" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="386" y="236" fill="#486581" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Stores in target range</text>
+  <text x="386" y="292" fill="#243B53" font-size="50" font-family="Inter, Arial, sans-serif" font-weight="800">18 / 23</text>
+
+  <rect x="612" y="196" width="238" height="124" rx="16" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="636" y="236" fill="#9A3412" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Stores needing action</text>
+  <text x="636" y="292" fill="#C2410C" font-size="50" font-family="Inter, Arial, sans-serif" font-weight="800">5</text>
+
+  <rect x="112" y="338" width="738" height="268" rx="18" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="138" y="378" fill="#486581" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Store-level health signals</text>
+
+  <rect x="136" y="398" width="690" height="56" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="158" y="433" fill="#243B53" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600">Dublin North</text>
+  <rect x="364" y="414" width="170" height="22" rx="11" fill="#DCFCE7"/>
+  <rect x="364" y="414" width="134" height="22" rx="11" fill="#22C55E"/>
+  <text x="554" y="432" fill="#166534" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Healthy</text>
+  <text x="710" y="432" fill="#486581" font-size="16" font-family="Inter, Arial, sans-serif">+3.1%</text>
+
+  <rect x="136" y="466" width="690" height="56" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="158" y="501" fill="#243B53" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600">Galway City</text>
+  <rect x="364" y="482" width="170" height="22" rx="11" fill="#FFE4E6"/>
+  <rect x="364" y="482" width="74" height="22" rx="11" fill="#F97316"/>
+  <text x="554" y="500" fill="#9A3412" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">At risk</text>
+  <text x="690" y="500" fill="#486581" font-size="16" font-family="Inter, Arial, sans-serif">18 prices late</text>
+
+  <rect x="136" y="534" width="690" height="56" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="158" y="569" fill="#243B53" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600">Limerick South</text>
+  <rect x="364" y="550" width="170" height="22" rx="11" fill="#E0E7FF"/>
+  <rect x="364" y="550" width="106" height="22" rx="11" fill="#4F46E5"/>
+  <text x="554" y="568" fill="#3730A3" font-size="16" font-family="Inter, Arial, sans-serif" font-weight="700">Watch</text>
+  <text x="692" y="568" fill="#486581" font-size="16" font-family="Inter, Arial, sans-serif">Invoice lag</text>
+  </g>
+</svg>

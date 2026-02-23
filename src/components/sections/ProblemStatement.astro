@@ -1,0 +1,306 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro'
+import Button from '../ui/Button.astro'
+
+interface PainPoint {
+  step: string
+  title: string
+  description: string
+  impact: string
+  image: string
+  imageAlt: string
+  ctaLabel?: string
+  ctaHref?: string
+}
+
+interface Props {
+  problems?: PainPoint[]
+}
+
+const defaultProblems: PainPoint[] = [
+  {
+    step: '01',
+    title: 'Overpaying Suppliers',
+    description:
+      'Without comparing every product across every supplier, you are guaranteed to be overpaying. With thousands of products, doing this manually is impossible.',
+    impact: 'Margin leak: avoidable overspend on daily orders',
+    image: '/images/problem-supplier-price-map.svg',
+    imageAlt:
+      'Retail dashboard mockup comparing supplier prices across products and highlighting the cheapest options.',
+    ctaLabel: 'View procurement automation',
+    ctaHref: '/solutions/procurement-automation',
+  },
+  {
+    step: '02',
+    title: 'Wrong Selling Prices',
+    description:
+      'One missed price change means lost profit - or lost customers to the competition down the road. Multiply that across every store and the damage adds up fast.',
+    impact: 'Revenue risk: margin erosion and lost basket share',
+    image: '/images/problem-price-risk-monitor.svg',
+    imageAlt:
+      'Pricing monitor mockup with alerts for missed updates and margin risk by category.',
+    ctaLabel: 'View price management',
+    ctaHref: '/solutions/price-management',
+  },
+  {
+    step: '03',
+    title: 'Hours Wasted on Paperwork',
+    description:
+      'Manually keying invoices into accounting software, line by line. One store is tedious. Ten stores is a full-time job nobody wants.',
+    impact: 'Time drain: admin work replaces high-value store operations',
+    image: '/images/problem-invoice-processing-flow.svg',
+    imageAlt:
+      'Invoice workflow mockup showing OCR extraction and automatic line matching into accounting fields.',
+    ctaLabel: 'View invoice processing',
+    ctaHref: '/solutions/invoice-processing',
+  },
+  {
+    step: '04',
+    title: 'No Visibility Across Your Group',
+    description:
+      'If you run multiple stores, you are likely making the same costly mistakes in every location - without even knowing it.',
+    impact: 'Control gap: no single view of costs, pricing, and trends',
+    image: '/images/problem-group-visibility-board.svg',
+    imageAlt:
+      'Multi-store analytics board mockup with KPIs and alerts by location.',
+    ctaLabel: 'View analytics service',
+    ctaHref: '/services/consulting-data-analytics',
+  },
+]
+
+const { problems = defaultProblems } = Astro.props
+const totalSteps = String(problems.length).padStart(2, '0')
+---
+
+<section class="bg-navy-50 py-20 lg:py-28" data-problem-story>
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="max-w-3xl lg:max-w-4xl">
+      <SectionHeading
+        label="The problem"
+        title="The Hidden Cost of Running Retail"
+        subtitle="These problems cost Irish retailers millions every year. Most do not even realise how much they are losing."
+        align="left"
+      />
+    </div>
+
+    <ol class="mt-12 space-y-16 lg:hidden">
+      {
+        problems.map((problem, index) => (
+          <li class="min-h-[72svh] flex flex-col justify-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-green-700">
+              {problem.step} / {totalSteps}
+            </p>
+            <h3 class="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+              {problem.title}
+            </h3>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-navy-600">
+              {problem.description}
+            </p>
+            <p class="mt-4 text-sm font-semibold text-green-700">
+              {problem.impact}
+            </p>
+
+            {problem.ctaHref && (
+              <div class="mt-6">
+                <Button href={problem.ctaHref} size="sm">
+                  {problem.ctaLabel || 'View related solution'}
+                </Button>
+              </div>
+            )}
+
+            <figure class="mt-8 overflow-hidden rounded-2xl border border-navy-100 bg-white/75 shadow-[0_22px_55px_-34px_rgba(16,42,67,0.45)]">
+              <img
+                src={problem.image}
+                alt={problem.imageAlt}
+                width="960"
+                height="720"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="h-auto w-full"
+              />
+            </figure>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="relative mt-14 hidden lg:block">
+      <div class="sticky top-[calc(var(--header-h)+1.5rem)] h-[80vh]">
+        <div class="grid h-full items-center gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+          <div class="relative max-w-xl pr-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-green-700">
+              <span data-problem-current-step>01</span> / {totalSteps}
+            </p>
+            <div class="relative mt-6 min-h-[340px]">
+              {
+                problems.map((problem, index) => (
+                  <article
+                    class="problem-copy absolute inset-0"
+                    data-problem-copy
+                    data-index={index}
+                    data-active={index === 0 ? 'true' : 'false'}
+                    aria-hidden={index === 0 ? 'false' : 'true'}
+                  >
+                    <h3 class="text-4xl font-bold leading-tight tracking-tight text-navy-900 xl:text-5xl">
+                      {problem.title}
+                    </h3>
+                    <p class="mt-5 text-lg leading-relaxed text-navy-600">
+                      {problem.description}
+                    </p>
+                    <p class="mt-5 text-sm font-semibold text-green-700">
+                      {problem.impact}
+                    </p>
+
+                    {problem.ctaHref && (
+                      <div class="mt-6">
+                        <Button href={problem.ctaHref} size="sm">
+                          {problem.ctaLabel || 'View related solution'}
+                        </Button>
+                      </div>
+                    )}
+                  </article>
+                ))
+              }
+            </div>
+
+            <div class="mt-10 flex items-center gap-2.5" aria-hidden="true">
+              {
+                problems.map((_, index) => (
+                  <span
+                    class="h-1.5 rounded-full"
+                    data-problem-indicator
+                    data-index={index}
+                    data-active={index === 0 ? 'true' : 'false'}
+                  />
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-navy-100/80 shadow-[0_24px_58px_-34px_rgba(16,42,67,0.45)]">
+              {
+                problems.map((problem, index) => (
+                  <figure
+                    class="problem-visual absolute inset-0"
+                    data-problem-visual
+                    data-index={index}
+                    data-active={index === 0 ? 'true' : 'false'}
+                    aria-hidden={index === 0 ? 'false' : 'true'}
+                  >
+                    <img
+                      src={problem.image}
+                      alt={problem.imageAlt}
+                      width="960"
+                      height="720"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="h-full w-full object-contain p-3"
+                    />
+                  </figure>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="pointer-events-none relative" aria-hidden="true">
+        {
+          problems.map((_, index) => (
+            <li
+              class="h-[72vh]"
+              data-problem-step
+              data-index={index}
+              data-active={index === 0 ? 'true' : 'false'}
+            ></li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initProblemStory() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-problem-story]')
+
+    sections.forEach((section) => {
+      if (section.dataset.problemStoryReady === 'true') return
+      section.dataset.problemStoryReady = 'true'
+
+      const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-problem-step]'))
+      const copies = Array.from(section.querySelectorAll<HTMLElement>('[data-problem-copy]'))
+      const visuals = Array.from(section.querySelectorAll<HTMLElement>('[data-problem-visual]'))
+      const indicators = Array.from(section.querySelectorAll<HTMLElement>('[data-problem-indicator]'))
+      const currentStep = section.querySelector<HTMLElement>('[data-problem-current-step]')
+
+      if (!steps.length || !copies.length || !visuals.length) return
+
+      const maxIndex = copies.length - 1
+
+      const clampIndex = (value: number) => {
+        if (value < 0) return 0
+        if (value > maxIndex) return maxIndex
+        return value
+      }
+
+      const setActive = (nextIndex: number) => {
+        const safeIndex = clampIndex(nextIndex)
+
+        steps.forEach((step, index) => {
+          const isActive = index === safeIndex
+          step.dataset.active = isActive ? 'true' : 'false'
+        })
+
+        copies.forEach((copy, index) => {
+          const isActive = index === safeIndex
+          copy.dataset.active = isActive ? 'true' : 'false'
+          copy.setAttribute('aria-hidden', isActive ? 'false' : 'true')
+        })
+
+        visuals.forEach((visual, index) => {
+          const isActive = index === safeIndex
+          visual.dataset.active = isActive ? 'true' : 'false'
+          visual.setAttribute('aria-hidden', isActive ? 'false' : 'true')
+        })
+
+        indicators.forEach((indicator, index) => {
+          indicator.dataset.active = index === safeIndex ? 'true' : 'false'
+        })
+
+        if (currentStep) {
+          currentStep.textContent = String(safeIndex + 1).padStart(2, '0')
+        }
+      }
+
+      setActive(0)
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting)
+          if (!visible.length) return
+
+          const topEntry = visible.reduce((best, entry) => {
+            if (!best) return entry
+            return entry.intersectionRatio > best.intersectionRatio ? entry : best
+          }, null as IntersectionObserverEntry | null)
+
+          if (!topEntry) return
+
+          const index = Number((topEntry.target as HTMLElement).dataset.index || '0')
+          setActive(index)
+        },
+        {
+          threshold: [0.2, 0.45, 0.7],
+          rootMargin: '-30% 0px -40% 0px',
+        }
+      )
+
+      steps.forEach((step) => observer.observe(step))
+    })
+  }
+
+  initProblemStory()
+  document.addEventListener('astro:after-swap', initProblemStory)
+</script>

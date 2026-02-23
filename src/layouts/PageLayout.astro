@@ -1,0 +1,19 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+
+interface Props {
+  title: string
+  description?: string
+  heroTitle: string
+  heroSubtitle?: string
+  heroCta?: { label: string; href: string }
+}
+
+const { title, description, heroTitle, heroSubtitle, heroCta } = Astro.props
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero title={heroTitle} subtitle={heroSubtitle} cta={heroCta} />
+  <slot />
+</BaseLayout>

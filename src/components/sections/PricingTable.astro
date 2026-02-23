@@ -1,0 +1,118 @@
+---
+import Button from '../ui/Button.astro'
+import Badge from '../ui/Badge.astro'
+import SectionHeading from '../ui/SectionHeading.astro'
+import TiltCard from '../interactive/TiltCard.astro'
+
+const plans = [
+  {
+    name: 'Standard',
+    description: 'For single stores and small groups getting started.',
+    price: 'Custom',
+    features: [
+      'Price Check — compare suppliers automatically',
+      'OCR Invoice Processing',
+      'Savings Dashboard & Reports',
+      'Up to 3 stores',
+      'Email support',
+    ],
+    cta: { label: 'Get Started', href: '/contact' },
+    highlighted: false,
+  },
+  {
+    name: 'Gold',
+    description: 'For growing groups that want full automation.',
+    price: 'Custom',
+    features: [
+      'Everything in Standard',
+      'Price Change Automation',
+      'Cost Retrieval',
+      'Automated ordering',
+      'Up to 15 stores',
+      'Priority support',
+    ],
+    cta: { label: 'Book a Demo', href: '/contact' },
+    highlighted: true,
+  },
+  {
+    name: 'Enterprise',
+    description: 'For large groups needing full-service solutions.',
+    price: 'Custom',
+    features: [
+      'Everything in Gold',
+      'Price Management consulting',
+      'Custom integrations (Xero, Sage, etc.)',
+      'ML-powered product categorisation',
+      'Unlimited stores',
+      'Dedicated account manager',
+    ],
+    cta: { label: 'Contact Us', href: '/contact' },
+    highlighted: false,
+  },
+]
+---
+
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6">
+    <SectionHeading
+      label="Pricing"
+      title="Plans That Scale With Your Business"
+      subtitle="Every plan pays for itself. The more stores you have, the bigger the return."
+    />
+
+    <TiltCard class="mt-12 grid gap-8 lg:grid-cols-3">
+      {
+        plans.map((plan) => (
+          <div
+            class:list={[
+              'flex flex-col rounded-xl border p-8 transition-all',
+              plan.highlighted
+                ? 'border-green-300 bg-green-50 shadow-lg ring-1 ring-green-200 hover:shadow-xl'
+                : 'border-navy-100 bg-white shadow-sm hover:shadow-md hover:border-green-200',
+            ]}
+          >
+            <div class="flex items-center gap-3">
+              <h3 class="text-xl font-bold text-navy-900">{plan.name}</h3>
+              {plan.highlighted && <Badge variant="green">Most Popular</Badge>}
+            </div>
+            <p class="mt-2 text-sm text-navy-600">{plan.description}</p>
+            <p class="mt-6 text-3xl font-bold text-navy-900">{plan.price}</p>
+            <p class="text-sm text-navy-500">Tailored to your group size</p>
+
+            <ul class="mt-8 flex-1 space-y-3">
+              {plan.features.map((feature) => (
+                <li class="flex items-start gap-3 text-sm text-navy-700">
+                  <svg
+                    class="mt-0.5 h-4 w-4 shrink-0 text-green-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-8">
+              <Button
+                href={plan.cta.href}
+                variant={plan.highlighted ? 'primary' : 'outline'}
+                size="md"
+                class="w-full"
+              >
+                {plan.cta.label}
+              </Button>
+            </div>
+          </div>
+        ))
+      }
+    </TiltCard>
+  </div>
+</section>

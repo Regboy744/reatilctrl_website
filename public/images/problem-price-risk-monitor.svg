@@ -1,0 +1,46 @@
+<svg width="960" height="720" viewBox="0 0 960 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Price risk monitor dashboard</title>
+  <desc id="desc">A simplified pricing dashboard showing margin trend, risk alerts, and products with missed price updates.</desc>
+  <defs>
+    <linearGradient id="bg" x1="96" y1="54" x2="876" y2="670" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FAF7"/>
+      <stop offset="1" stop-color="#EAF2F8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#bg)"/>
+  <circle cx="850" cy="104" r="92" fill="#BBF7D0" opacity="0.42"/>
+  <circle cx="120" cy="640" r="106" fill="#D9E2EC" opacity="0.5"/>
+
+  <g transform="matrix(1.02 0 0 1.02 -9.6 -9.44)">
+
+  <rect x="80" y="72" width="800" height="580" rx="28" fill="#FFFFFF" stroke="#D9E2EC" stroke-width="2"/>
+  <rect x="80" y="72" width="800" height="92" rx="28" fill="#102A43"/>
+  <rect x="80" y="136" width="800" height="28" fill="#102A43"/>
+
+  <text x="116" y="130" fill="#FFFFFF" font-size="34" font-family="Inter, Arial, sans-serif" font-weight="700">Price Risk Monitor</text>
+
+  <rect x="112" y="196" width="500" height="320" rx="18" fill="#F8FBFF" stroke="#D9E2EC"/>
+  <text x="140" y="236" fill="#486581" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="700">Margin trend (7 days)</text>
+
+  <line x1="140" y1="466" x2="584" y2="466" stroke="#D9E2EC" stroke-width="2"/>
+  <line x1="140" y1="404" x2="584" y2="404" stroke="#EAF1F7" stroke-width="2"/>
+  <line x1="140" y1="342" x2="584" y2="342" stroke="#EAF1F7" stroke-width="2"/>
+  <line x1="140" y1="280" x2="584" y2="280" stroke="#EAF1F7" stroke-width="2"/>
+
+  <polyline points="140,428 198,412 256,398 314,362 372,348 430,330 488,312 546,286" stroke="#22C55E" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="140,440 198,436 256,426 314,418 372,408 430,398 488,390 546,382" stroke="#9FB3C8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="636" y="196" width="212" height="140" rx="16" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="660" y="240" fill="#166534" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Prods in safe margin</text>
+  <text x="660" y="296" fill="#14532D" font-size="46" font-family="Inter, Arial, sans-serif" font-weight="800">84%</text>
+
+  <rect x="636" y="352" width="212" height="164" rx="16" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="660" y="396" fill="#9A3412" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="700">Urgent price alerts</text>
+  <text x="660" y="452" fill="#C2410C" font-size="48" font-family="Inter, Arial, sans-serif" font-weight="800">26</text>
+  <text x="660" y="484" fill="#9A3412" font-size="17" font-family="Inter, Arial, sans-serif">Items need update</text>
+
+  <rect x="112" y="536" width="736" height="84" rx="16" fill="#102A43"/>
+  <text x="140" y="588" fill="#FFFFFF" font-size="26" font-family="Inter, Arial, sans-serif" font-weight="700">11 missed updates reducing weekly margin</text>
+  </g>
+</svg>

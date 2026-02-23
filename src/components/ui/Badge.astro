@@ -1,0 +1,24 @@
+---
+interface Props {
+  variant?: 'green' | 'navy' | 'gray'
+  class?: string
+}
+
+const { variant = 'green', class: className = '' } = Astro.props
+
+const variants = {
+  green: 'bg-green-100 text-green-800',
+  navy: 'bg-navy-100 text-navy-800',
+  gray: 'bg-gray-100 text-gray-700',
+}
+---
+
+<span
+  class:list={[
+    'inline-block rounded-full px-3 py-1 text-xs font-semibold',
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>

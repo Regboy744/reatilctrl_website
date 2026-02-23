@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Hero from '../../components/sections/Hero.astro'
+import Badge from '../../components/ui/Badge.astro'
+import CTA from '../../components/layout/CTA.astro'
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('case-studies', ({ data }) => data.published)
+  return caseStudies.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+---
+
+<BaseLayout title={entry.data.title}>
+  <Hero title={entry.data.title} />
+
+  <section class="py-16 lg:py-24">
+    <div class="mx-auto max-w-3xl px-6">
+      <!-- Key stats -->
+      <div class="mb-12 grid gap-6 sm:grid-cols-3">
+        <div class="rounded-lg border border-navy-100 bg-navy-50 p-6 text-center">
+          <p class="text-3xl font-bold text-green-600">
+            {entry.data.annualSaving}
+          </p>
+          <p class="mt-1 text-sm text-navy-500">Annual saving</p>
+        </div>
+        <div class="rounded-lg border border-navy-100 bg-navy-50 p-6 text-center">
+          <p class="text-3xl font-bold text-navy-900">
+            {entry.data.storeCount}
+          </p>
+          <p class="mt-1 text-sm text-navy-500">Stores</p>
+        </div>
+        <div class="rounded-lg border border-navy-100 bg-navy-50 p-6 text-center">
+          <Badge variant="green">
+            {entry.data.client}
+          </Badge>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="prose prose-lg prose-navy max-w-none">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

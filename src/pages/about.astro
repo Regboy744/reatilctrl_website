@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import CTA from '../components/layout/CTA.astro'
+import ScrollReveal from '../components/interactive/ScrollReveal.astro'
+---
+
+<BaseLayout
+  title="About"
+  description="Retail Ctrl brings enterprise-grade retail technology to independent retailers across Ireland."
+>
+  <Hero
+    title="Built by People Who Understand Retail"
+    subtitle="We have seen the problems first-hand. We built the solutions to fix them."
+  />
+
+  <section class="py-20 lg:py-28">
+    <div class="mx-auto max-w-3xl px-6">
+      <ScrollReveal>
+        <!-- Mission -->
+        <div class="mb-16">
+          <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-green-600">
+            Our Mission
+          </p>
+          <h2 class="text-3xl font-bold text-navy-900">
+            Enterprise-Grade Technology for Independent Retailers
+          </h2>
+          <p class="mt-6 text-lg leading-relaxed text-navy-600">
+            The big multiples have entire technology departments optimising their
+            purchasing, pricing, and operations. Independent retailers and
+            convenience store groups do not. They use spreadsheets, phone calls,
+            and guesswork — and it costs them hundreds of thousands every year.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-navy-600">
+            Retail Ctrl exists to close that gap. We bring the same automation,
+            data analytics, and intelligence to independent retailers — at a
+            price that pays for itself many times over.
+          </p>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <!-- What we believe -->
+        <div class="mb-16">
+          <h2 class="text-2xl font-bold text-navy-900">What We Believe</h2>
+          <div class="mt-8 space-y-6">
+            <div class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100">
+                <span class="text-sm font-bold text-green-700">1</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-navy-900">
+                  Data should drive decisions, not gut feeling
+                </h3>
+                <p class="mt-1 text-navy-600">
+                  Every purchasing decision, every pricing change, every
+                  operational choice should be backed by accurate, current data.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100">
+                <span class="text-sm font-bold text-green-700">2</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-navy-900">
+                  Automation should handle the repetitive work
+                </h3>
+                <p class="mt-1 text-navy-600">
+                  Your managers should be running stores, not manually comparing
+                  prices and keying invoices. Let technology do the tedious work.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100">
+                <span class="text-sm font-bold text-green-700">3</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-navy-900">
+                  Technology should pay for itself
+                </h3>
+                <p class="mt-1 text-navy-600">
+                  If a tool does not deliver measurable, provable value, it is
+                  not worth using. Every solution we offer has a clear return on
+                  investment.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <!-- Technology -->
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Our Technology</h2>
+          <p class="mt-4 text-lg leading-relaxed text-navy-600">
+            We use modern, proven technology — cloud infrastructure that scales,
+            machine learning for intelligent product categorisation, and AI-powered
+            data processing that handles millions of records. Our systems are
+            built for reliability, speed, and accuracy.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-navy-600">
+            But technology is a means, not an end. What matters is the result:
+            lower costs, better prices, less wasted time, and more profit in
+            your pocket.
+          </p>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

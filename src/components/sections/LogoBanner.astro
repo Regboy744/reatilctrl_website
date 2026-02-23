@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro'
+
+const logos = [
+  { name: 'Musgrave', alt: 'Musgrave logo' },
+  { name: 'Centra', alt: 'Centra logo' },
+  { name: 'SuperValu', alt: 'SuperValu logo' },
+  { name: 'Barry Group', alt: 'Barry Group logo' },
+  { name: 'Savage', alt: 'Savage logo' },
+  { name: "O'Reilly", alt: "O'Reilly logo" },
+  { name: 'Xero', alt: 'Xero logo' },
+  { name: 'Sage', alt: 'Sage logo' },
+]
+---
+
+<section class="border-y border-navy-100 bg-navy-50 py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-6">
+    <p class="mb-10 text-center text-sm font-semibold uppercase tracking-wider text-navy-500">
+      Integrated with the brands and tools you already use
+    </p>
+    <div
+      class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6"
+    >
+      {
+        logos.map((logo) => (
+          <div class="flex h-12 items-center justify-center rounded-lg bg-white px-6 py-2 shadow-sm border border-navy-100 transition-all hover:shadow-md hover:border-green-200">
+            <span class="text-sm font-semibold text-navy-400">
+              {logo.name}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-6 text-center text-xs text-navy-400">
+      Replace text placeholders with actual brand logos when available.
+    </p>
+  </div>
+</section>

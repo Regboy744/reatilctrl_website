@@ -1,0 +1,57 @@
+---
+interface Props {
+  class?: string
+  stagger?: boolean
+  threshold?: number
+  rootMargin?: string
+}
+
+const {
+  class: className = '',
+  stagger = false,
+  threshold = 0.15,
+  rootMargin = '0px 0px -60px 0px',
+} = Astro.props
+
+const baseClass = stagger ? 'scroll-reveal-stagger' : 'scroll-reveal'
+---
+
+<div
+  class:list={[baseClass, className]}
+  data-scroll-reveal
+  data-threshold={threshold}
+  data-root-margin={rootMargin}
+>
+  <slot />
+</div>
+
+<script>
+  function initScrollReveal() {
+    const elements = document.querySelectorAll('[data-scroll-reveal]')
+
+    if (!elements.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -60px 0px',
+      }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+  }
+
+  // Run on initial load
+  initScrollReveal()
+
+  // Re-run on Astro page transitions (View Transitions)
+  document.addEventListener('astro:after-swap', initScrollReveal)
+</script>

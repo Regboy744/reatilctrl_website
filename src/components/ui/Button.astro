@@ -1,0 +1,40 @@
+---
+interface Props {
+  href?: string
+  variant?: 'primary' | 'secondary' | 'outline'
+  size?: 'sm' | 'md' | 'lg'
+  class?: string
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+} = Astro.props
+
+const baseClasses =
+  'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 cursor-pointer'
+
+const variants = {
+  primary:
+    'bg-green-600 text-white hover:bg-green-700 shadow-sm hover:shadow-md',
+  secondary:
+    'bg-navy-800 text-white hover:bg-navy-900 shadow-sm hover:shadow-md',
+  outline:
+    'border-2 border-navy-800 text-navy-800 hover:bg-navy-800 hover:text-white',
+}
+
+const sizes = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+}
+
+const classes = `${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`
+const Tag = href ? 'a' : 'button'
+---
+
+<Tag href={href} class={classes}>
+  <slot />
+</Tag>
