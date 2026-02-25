@@ -1,42 +1,42 @@
 ---
-title: Price Management
-tagline: Charge the right price. Every product. Every store.
-summary: Benchmark selling prices against competitors. Develop location-specific pricing strategies. Protect your margin on every product.
+title: Price Management Implementation
+tagline: Put pricing discipline in place across every location.
+summary: We implement a structured pricing operating model with competitor context, margin targets, and store-level execution controls.
 icon: tag
-problem: Selling prices that are too high lose customers to competitors. Prices too low erode your margin. Most retailers set prices once and forget — or copy competitors blindly without understanding their own cost base.
+problem: Many groups price by intuition, local habit, or reactive competitor checks. This creates inconsistent margins across stores and weak control over commercial performance.
 order: 2
 features:
-  - title: Competitor Benchmarking
-    description: We compare your selling prices against major local and national retailers, so you know exactly where you stand.
-  - title: Location-Specific Strategy
-    description: The right price in Dublin city centre is not the right price in rural Cork. We develop pricing strategies tailored to each store's competitive environment.
-  - title: Continuous Monitoring
-    description: Prices are not set-and-forget. We monitor cost changes and competitor movements, recommending adjustments to keep your margin healthy.
-  - title: Data-Driven Decisions
-    description: Every pricing recommendation is backed by data — your actual costs, local competition, and margin targets. No guesswork.
+  - title: Pricing Framework Design
+    description: We define rules by category, margin targets, and exception paths so pricing decisions are consistent and auditable.
+  - title: Market and Competitor Inputs
+    description: We combine internal cost data with external pricing context to guide practical, location-aware decisions.
+  - title: Governance and Cadence
+    description: We implement review routines and ownership models that keep pricing current without creating operational noise.
+  - title: Decision Support Views
+    description: We configure reporting that shows margin risks, opportunities, and execution status by store and category.
 benefits:
-  - Charge the right price for each store's location and competition
-  - Protect your margin on every product
-  - Stop losing customers to competitors on price-sensitive items
-  - Replace guesswork with data-driven pricing decisions
+  - Clear pricing logic across the full store network
+  - Stronger balance between competitiveness and margin protection
+  - Faster response to cost and market changes
+  - Better visibility for leadership decisions
 resultStat: "2-5%"
-resultDescription: Typical margin improvement across a store group after implementing structured price management.
+resultDescription: Typical gross margin improvement range after implementation and adoption.
 ---
 
-## How It Works
+## Implementation Approach
 
-1. **We analyse your current prices** — across every product and every store in your group.
-2. **We benchmark against competitors** — local independents, symbol group peers, and the major multiples.
-3. **We identify the gaps** — products where you're losing margin unnecessarily, and products where you're losing customers to cheaper competitors.
-4. **We build a pricing plan** — tailored to each store's location, footfall, and competitive environment.
-5. **We monitor and adjust** — as costs change and competitors move, your pricing stays optimised.
+1. **Assess current pricing reality** - evaluate consistency, margin variance, and response lag.
+2. **Define target pricing model** - set practical rules by category and store profile.
+3. **Implement process and reporting** - embed routines for review, update, and exception management.
+4. **Pilot and calibrate** - validate in selected stores before broad rollout.
+5. **Scale and govern** - maintain discipline through cadence and ownership.
 
 ## Who Is This For?
 
-- **Multi-store groups** with inconsistent pricing across locations
-- **Store owners** who suspect they're either too expensive or leaving money on the table
-- **Symbol group retailers** (Centra, SuperValu) who want to price competitively within their brand while maximising margin
+- **Multi-store groups** with uneven pricing quality across locations
+- **Commercial leaders** who need data-backed pricing decisions
+- **Symbol group operators** balancing local competition with margin targets
 
-## The Margin Multiplier
+## Why It Matters
 
-A 2% margin improvement across a group doing €10M in annual sales is **€200,000 straight to your bottom line**. Price management is the single highest-leverage change most retailers can make.
+Pricing is one of the fastest ways to improve profitability, but only when it runs as an operating model rather than occasional ad hoc updates. Otherwise, margin drift stays hidden until the month is already closed.

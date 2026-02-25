@@ -15,18 +15,17 @@ The head office wanted centralised control over pricing but had no tools to make
 
 ## The Solution
 
-- **Price Management** — competitor benchmarking and location-specific pricing strategies for all 10 stores
-- **Price Change Automation (Gold)** — fully automated selling price updates when supplier costs change
-- **Cost Retrieval** — real-time cost feeds from Musgrave and Barry Group
-- **Procurement Automation** — best-price ordering across all suppliers
+- **Price management implementation** — competitor benchmarking and location-specific pricing strategies for all 10 stores
+- **Price change rollout** — automated selling price updates when supplier costs change
+- **Procurement workflow implementation** — best-price ordering across all suppliers
 
 ## The Results
 
 | Metric                  | Before              | After                         |
 | ----------------------- | ------------------- | ----------------------------- |
 | Annual purchasing cost  | Baseline            | €750,000 reduction            |
-| Price change lag        | 3-7 days            | Same day (automated)          |
+| Price change lag        | 3-7 days            | Same-day (automated)          |
 | Manager time on pricing | 5+ hours/week/store | Under 30 minutes/week/store   |
-| Pricing consistency     | Store-by-store       | Centrally managed, all stores |
+| Pricing consistency     | Store-by-store      | Centrally managed, all stores |
 
 *Placeholder case study — replace with real client data when available.*

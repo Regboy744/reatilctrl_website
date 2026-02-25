@@ -1,13 +1,13 @@
 ---
 title: Systems Integration
-summary: Connect Xero, Sage, Exchequer, Giggrafter, and your EPOS — automate data flow and eliminate double-entry.
+summary: Connect supplier, finance, and store systems to support stable implementation and eliminate manual handoffs.
 icon: integration
 order: 2
 ---
 
 ## Connect Your Tools. Automate Your Workflow.
 
-Retail businesses run on multiple systems that rarely talk to each other. Your EPOS does not talk to your accounts. Your purchasing does not talk to your payroll. Every disconnect means manual re-keying, errors, and wasted time.
+Retail groups run on multiple systems that rarely connect cleanly. Every disconnect adds manual work, delays decisions, and weakens control.
 
 We fix that.
 
@@ -22,9 +22,9 @@ We fix that.
 ### What We Do
 
 1. **Audit your current workflow** — we map how data moves (or does not move) between your systems.
-2. **Design the integration** — we identify what should be automated and how.
-3. **Build and deploy** — custom integration code that connects your systems reliably.
-4. **Support and maintain** — ongoing support to ensure everything keeps working as your business evolves.
+2. **Design the integration** — we define what should be automated and where controls are needed.
+3. **Build and deploy** — we deliver stable integration components with validation and monitoring.
+4. **Support and maintain** — we keep the data flow reliable as your operation evolves.
 
 ### The Result
 

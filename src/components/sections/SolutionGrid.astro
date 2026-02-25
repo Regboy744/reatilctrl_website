@@ -1,39 +1,29 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro'
-import Card from '../ui/Card.astro'
 import Badge from '../ui/Badge.astro'
-import TiltCard from '../interactive/TiltCard.astro'
-
-interface SolutionTone {
-  aura: string
-  tile: string
-  icon: string
-  result: string
-  glow: string
-  bar: string
-}
 
 interface SolutionItem {
   title: string
   description: string
   result: string
-  badge: 'SaaS' | 'Service'
+  badge: 'Implementation'
   href: string
   iconAsset?: string
   icon: {
     primary: string
     secondary: string
   }
-  tone: SolutionTone
+  /** Whether this item spans 2 columns (large) or full width ('full') */
+  large?: boolean | 'full'
 }
 
 const solutions: SolutionItem[] = [
   {
-    title: 'Procurement Automation',
+    title: 'Procurement Workflow Implementation',
     description:
-      'Compare prices across all suppliers automatically. Select the best price for every product. Place orders with one click.',
-    result: 'Cut ordering costs with auto best-price selection.',
-    badge: 'SaaS',
+      'We map your ordering process, connect supplier feeds, and implement best-price logic. If two stores buy the same basket at different costs, this is usually the reason.',
+    result: 'Typical result: lower purchasing costs with consistent buying decisions.',
+    badge: 'Implementation',
     href: '/solutions/procurement-automation',
     iconAsset: '/images/icons/search.svg',
     icon: {
@@ -41,21 +31,14 @@ const solutions: SolutionItem[] = [
         'M21 21l-4.35-4.35m1.1-4.4a6.75 6.75 0 11-13.5 0 6.75 6.75 0 0113.5 0z',
       secondary: 'M12 6.75v1.5m0 8.25v1.5m4.95-4.95h1.5m-13.5 0h1.5',
     },
-    tone: {
-      aura: 'from-emerald-500/35 via-green-500/10 to-transparent',
-      tile: 'from-emerald-100 via-white to-green-50',
-      icon: 'text-emerald-700',
-      result: 'text-emerald-700',
-      glow: 'bg-emerald-400/40',
-      bar: 'from-emerald-500 via-green-500 to-green-300',
-    },
+    large: true,
   },
   {
-    title: 'Price Management',
+    title: 'Price Management Implementation',
     description:
-      'Benchmark selling prices against competitors. Develop location-specific pricing strategies. Protect your margin on every product.',
-    result: 'Protect shelf margin while staying locally competitive.',
-    badge: 'Service',
+      'We build a pricing model by store, category, and local competitor context. If margins move for no clear reason, this is often the missing layer.',
+    result: 'Typical result: better margin control without losing price competitiveness.',
+    badge: 'Implementation',
     href: '/solutions/price-management',
     iconAsset: '/images/icons/tags.svg',
     icon: {
@@ -63,21 +46,13 @@ const solutions: SolutionItem[] = [
         'M8.25 7.5h.008v.008H8.25V7.5zm0 0A2.25 2.25 0 1010.5 9.75 2.25 2.25 0 008.25 7.5zM3.75 8.379V5.25A2.25 2.25 0 016 3h3.129c.597 0 1.17.237 1.591.659l8.621 8.621a2.25 2.25 0 010 3.182l-3.878 3.879a2.25 2.25 0 01-3.182 0L3.75 10.81a2.25 2.25 0 01-.659-1.591z',
       secondary: 'M12.75 9.75l2.25 2.25m-4.5 0l2.25 2.25',
     },
-    tone: {
-      aura: 'from-sky-500/35 via-cyan-500/10 to-transparent',
-      tile: 'from-sky-100 via-white to-cyan-50',
-      icon: 'text-sky-700',
-      result: 'text-sky-700',
-      glow: 'bg-sky-400/40',
-      bar: 'from-sky-500 via-cyan-500 to-blue-300',
-    },
   },
   {
-    title: 'Invoice Processing',
+    title: 'Invoice Automation Implementation',
     description:
-      'OCR-powered invoice scanning for Musgrave, Barry, Savage, and O\'Reilly. Auto-categorised and ready for bulk upload to your accounting software.',
-    result: 'Turn invoice admin hours into minutes with OCR flow.',
-    badge: 'SaaS',
+      "We implement OCR invoice capture, supplier-specific parsing, and accounting exports. If finance teams are stuck re-keying lines, this removes most of that workload.",
+    result: 'Typical result: faster finance workflow and fewer manual errors.',
+    badge: 'Implementation',
     href: '/solutions/invoice-processing',
     iconAsset: '/images/icons/document.svg',
     icon: {
@@ -85,21 +60,13 @@ const solutions: SolutionItem[] = [
         'M19.5 14.25v4.125A2.625 2.625 0 0116.875 21H7.125A2.625 2.625 0 014.5 18.375V5.625A2.625 2.625 0 017.125 3h5.379a2.25 2.25 0 011.591.659l4.746 4.746a2.25 2.25 0 01.659 1.591V14.25z',
       secondary: 'M8.25 12.75h7.5m-7.5 3h5.25M12.75 3v5.25h5.25',
     },
-    tone: {
-      aura: 'from-violet-500/35 via-fuchsia-500/10 to-transparent',
-      tile: 'from-violet-100 via-white to-fuchsia-50',
-      icon: 'text-violet-700',
-      result: 'text-violet-700',
-      glow: 'bg-violet-400/35',
-      bar: 'from-violet-500 via-fuchsia-500 to-purple-300',
-    },
   },
   {
-    title: 'Price Change Automation',
+    title: 'Price Change Rollout',
     description:
-      'Automatically update selling prices across every store when costs change. No more manual repricing. No more margin erosion.',
-    result: 'Push price updates chain-wide in one controlled action.',
-    badge: 'SaaS',
+      'We set up cost-triggered price updates, approval flows, and rollback rules. If updates are delayed or inconsistent between stores, this closes that gap.',
+    result: 'Typical result: same-day, consistent price updates across stores.',
+    badge: 'Implementation',
     href: '/solutions/price-change-automation',
     iconAsset: '/images/icons/home-settings.svg',
     icon: {
@@ -107,159 +74,142 @@ const solutions: SolutionItem[] = [
         'M16.023 9.348h4.992V4.356M7.977 14.652H2.985v4.992m18.03-10.26A8.25 8.25 0 006.66 6.66l-3.675 3.69m0 3.99l3.675 3.69a8.25 8.25 0 0014.37-2.724',
       secondary: 'M9.75 9.75h4.5m-4.5 4.5h4.5',
     },
-    tone: {
-      aura: 'from-amber-500/35 via-orange-500/10 to-transparent',
-      tile: 'from-amber-100 via-white to-orange-50',
-      icon: 'text-amber-700',
-      result: 'text-amber-700',
-      glow: 'bg-amber-400/35',
-      bar: 'from-amber-500 via-orange-500 to-yellow-300',
-    },
-  },
-  {
-    title: 'Cost Retrieval',
-    description:
-      'Automatically pull current product costs from your suppliers. Plan pricing in bulk across all stores with accurate, real-time data.',
-    result: 'Price every decision from live costs, never stale data.',
-    badge: 'SaaS',
-    href: '/solutions/cost-retrieval',
-    iconAsset: '/images/icons/secure-backup.svg',
-    icon: {
-      primary:
-        'M3.75 6.75c0-1.657 3.358-3 7.5-3s7.5 1.343 7.5 3-3.358 3-7.5 3-7.5-1.343-7.5-3zm0 0v5.25c0 1.657 3.358 3 7.5 3s7.5-1.343 7.5-3V6.75m-15 5.25v5.25c0 1.657 3.358 3 7.5 3s7.5-1.343 7.5-3V12',
-      secondary: 'M8.25 10.5h6m-6 4.5h4.5',
-    },
-    tone: {
-      aura: 'from-teal-500/35 via-cyan-500/10 to-transparent',
-      tile: 'from-teal-100 via-white to-cyan-50',
-      icon: 'text-teal-700',
-      result: 'text-teal-700',
-      glow: 'bg-teal-400/35',
-      bar: 'from-teal-500 via-cyan-500 to-teal-300',
-    },
-  },
-  {
-    title: 'Consulting & Integration',
-    description:
-      'Data analytics, ML-powered product categorisation, Xero and Sage integration, and custom software built for your retail operations.',
-    result: 'Connect your stack quickly with expert retail guidance.',
-    badge: 'Service',
-    href: '/services',
-    iconAsset: '/images/icons/consultant.svg',
-    icon: {
-      primary:
-        'M12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zm0-4.5v2.25m0 12v2.25m8.25-8.25H18m-12 0H3.75m13.152 5.652l-1.591-1.591m-6.621-6.621L7.098 7.848m9.804 0l-1.591 1.591m-6.621 6.621l-1.592 1.592',
-      secondary: 'M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-    },
-    tone: {
-      aura: 'from-slate-500/30 via-navy-500/10 to-transparent',
-      tile: 'from-slate-100 via-white to-navy-50',
-      icon: 'text-slate-700',
-      result: 'text-slate-700',
-      glow: 'bg-slate-400/30',
-      bar: 'from-slate-500 via-navy-500 to-slate-300',
-    },
+    large: true,
   },
 ]
 ---
 
-<section class="py-20 lg:py-28">
+<section class="bg-navy-50 py-20 lg:py-28">
   <div class="mx-auto max-w-7xl px-6">
     <SectionHeading
-      label="What we offer"
-      title="One Platform. Every Margin Problem Solved."
-      subtitle="From procurement to pricing to paperwork — Retail Ctrl automates the work that drains your time and your profits."
+      label="What we implement"
+      title="Core implementations we deliver with your team"
+      subtitle="Each one solves a hidden margin problem that usually shows up only in month-end numbers."
     />
 
-    <TiltCard class="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3" maxTilt={5}>
-      {
-        solutions.map((solution) => (
-          <Card
-            href={solution.href}
-            class="relative isolate flex h-full flex-col overflow-hidden border-navy-100/80 bg-white/95 p-7 shadow-[0_22px_50px_-36px_rgba(16,42,67,0.55)] transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-[0_30px_60px_-34px_rgba(22,163,74,0.28)]"
-          >
-            <div
-              class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-green-500/85"
-              aria-hidden="true"
-            />
-            <div
-              class="pointer-events-none absolute -top-14 -right-14 h-36 w-36 rounded-full bg-green-400/25 blur-2xl opacity-45 transition-opacity duration-300 group-hover:opacity-70"
-              aria-hidden="true"
-            />
+    <!-- Bento Grid -->
+    <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {solutions.map((solution) => (
+        <a
+          href={solution.href}
+          class:list={[
+            'bento-tile group relative isolate flex flex-col overflow-hidden rounded-lg border border-navy-100/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-[0_30px_60px_-20px_rgba(22,163,74,0.18)]',
+            solution.large === 'full' ? 'md:col-span-2 lg:col-span-3' : solution.large ? 'md:col-span-2' : '',
+          ]}
+        >
+          {/* Top accent bar */}
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-green-500 via-green-400 to-green-600 opacity-80"
+            aria-hidden="true"
+          />
 
-            <div class="relative mb-5 flex items-center justify-between gap-3">
-              <div class="relative">
-                <div
-                  class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-green-500/25 via-green-500/8 to-transparent opacity-70 blur-sm"
-                  aria-hidden="true"
-                />
-                <div
-                  class="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-white/80 bg-gradient-to-br from-green-100 via-white to-green-50 shadow-sm"
-                >
-                  {
-                    solution.iconAsset ? (
-                      <img
-                        src={solution.iconAsset}
-                        alt=""
-                        aria-hidden="true"
-                        width="24"
-                        height="24"
-                        loading="lazy"
-                        decoding="async"
-                        class="h-6 w-6 opacity-90"
-                      />
-                    ) : (
-                      <svg
-                        class="h-6 w-6 text-green-700"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d={solution.icon.primary} stroke-width="2" />
-                        <path d={solution.icon.secondary} stroke-width="1.5" opacity="0.52" />
-                      </svg>
-                    )
-                  }
+          {/* Subtle corner glow */}
+          <div
+            class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-green-400/15 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+            aria-hidden="true"
+          />
+
+          <div class:list={[
+            'flex h-full',
+            solution.large ? 'flex-col lg:flex-row' : 'flex-col',
+          ]}>
+            {/* Content side */}
+            <div class:list={[
+              'flex flex-1 flex-col justify-between p-7 lg:p-8',
+              solution.large ? 'lg:w-1/2' : '',
+            ]}>
+              {/* Header: icon + badge */}
+              <div>
+                <div class="mb-5 flex items-center justify-between gap-3">
+                  <div class="relative">
+                    <div
+                      class="absolute -inset-1.5 rounded-lg bg-green-500/10 blur-sm"
+                      aria-hidden="true"
+                    />
+                    <div class="relative flex h-12 w-12 items-center justify-center rounded-lg border border-green-100 bg-gradient-to-br from-green-50 via-white to-green-50/80 shadow-sm">
+                      {solution.iconAsset ? (
+                        <img
+                          src={solution.iconAsset}
+                          alt=""
+                          aria-hidden="true"
+                          width="24"
+                          height="24"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-6 w-6 opacity-85"
+                        />
+                      ) : (
+                        <svg
+                          class="h-6 w-6 text-green-700"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d={solution.icon.primary} stroke-width="2" />
+                          <path d={solution.icon.secondary} stroke-width="1.5" opacity="0.5" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+
+                  <Badge
+                    variant="green"
+                    class="ring-1 ring-navy-100/60"
+                  >
+                    {solution.badge}
+                  </Badge>
                 </div>
+
+                <h3 class:list={[
+                  'font-bold tracking-tight text-navy-900',
+                  solution.large ? 'text-2xl' : 'text-xl',
+                ]}>
+                  {solution.title}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-navy-600">
+                  {solution.description}
+                </p>
               </div>
 
-              <Badge
-                variant={solution.badge === 'SaaS' ? 'green' : 'navy'}
-                class={solution.badge === 'SaaS' ? 'ring-1 ring-green-200/80' : 'ring-1 ring-navy-200/80'}
-              >
-                {solution.badge}
-              </Badge>
+              {/* Bottom: result + link */}
+              <div class="mt-5">
+                <p class="text-sm font-semibold text-navy-700">
+                  {solution.result}
+                </p>
+                <p class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-colors group-hover:text-green-700">
+                  View implementation
+                  <svg
+                    class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-4.5-4.5L19 12l-4.5 4.5" />
+                  </svg>
+                </p>
+              </div>
             </div>
 
-            <h3 class="text-xl font-bold tracking-tight text-navy-900">
-              {solution.title}
-            </h3>
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-navy-600">
-              {solution.description}
-            </p>
-
-            <p class="mt-4 text-sm font-semibold text-navy-700">
-              {solution.result}
-            </p>
-
-            <p class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-colors group-hover:text-green-700">
-              Explore solution
-              <svg
-                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-4.5-4.5L19 12l-4.5 4.5" />
-              </svg>
-            </p>
-          </Card>
-        ))
-      }
-    </TiltCard>
+            {/* Mockup / screenshot placeholder (large tiles only) */}
+            {solution.large && (
+              <div class="relative flex items-center justify-center border-t border-navy-100/50 bg-gradient-to-br from-navy-50/60 via-green-50/30 to-navy-50/40 p-6 lg:w-1/2 lg:border-l lg:border-t-0 lg:p-8">
+                <div class="flex h-full min-h-[180px] w-full items-center justify-center rounded-md border border-dashed border-navy-200/60 bg-white/60 backdrop-blur-sm">
+                  <div class="text-center">
+                    <svg class="mx-auto h-10 w-10 text-navy-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                    </svg>
+                    <p class="mt-2 text-xs font-medium text-navy-400">Product screenshot</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
   </div>
 </section>

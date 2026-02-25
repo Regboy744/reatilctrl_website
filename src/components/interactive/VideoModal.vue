@@ -3,11 +3,11 @@
     <!-- Trigger: Video thumbnail -->
     <button
       @click="open"
-      class="group relative block w-full cursor-pointer overflow-hidden rounded-2xl shadow-2xl shadow-navy-950/40 transition-all duration-500 hover:shadow-green-500/20 focus:outline-none"
+      class="group relative block w-full cursor-pointer overflow-hidden rounded-lg shadow-2xl shadow-navy-950/40 transition-all duration-500 hover:shadow-green-500/20 focus:outline-none"
       aria-label="Play promotional video"
     >
       <!-- Branded mockup placeholder -->
-      <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950">
+      <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950">
         <!-- Dot grid overlay -->
         <div class="absolute inset-0 hero-dot-grid opacity-40" />
 
@@ -91,7 +91,7 @@
     <!-- Caption below thumbnail -->
     <div class="mt-4 text-center">
       <p class="text-sm font-medium text-navy-300">
-        See how it works
+        See our delivery approach
       </p>
       <p class="mt-1 flex items-center justify-center gap-2 text-xs text-navy-400">
         <span class="inline-flex items-center gap-1 rounded-full bg-navy-800 px-2.5 py-0.5">
@@ -100,7 +100,7 @@
           </svg>
           1 min
         </span>
-        <span>No signup required</span>
+        <span>No prep required</span>
       </p>
     </div>
 
@@ -132,7 +132,7 @@
             </button>
 
             <!-- Video container -->
-            <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-navy-900 shadow-2xl">
+            <div class="relative aspect-video w-full overflow-hidden rounded-lg bg-navy-900 shadow-2xl">
               <iframe
                 v-if="isOpen"
                 :src="embedUrl"

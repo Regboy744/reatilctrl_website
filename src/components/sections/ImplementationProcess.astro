@@ -1,0 +1,438 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro'
+import Button from '../ui/Button.astro'
+
+const steps = [
+  {
+    step: '01',
+    title: 'Diagnostic',
+    description:
+      'We review purchasing, pricing, invoicing, and reporting workflows to identify where margin loss and manual effort are concentrated.',
+    color: 'green',
+  },
+  {
+    step: '02',
+    title: 'Blueprint',
+    description:
+      'You get a clear implementation plan covering data model, integrations, rollout sequence, responsibilities, and timeline.',
+    color: 'green',
+  },
+  {
+    step: '03',
+    title: 'Build & Integrate',
+    description:
+      'We configure automations, connect systems, and validate data quality so the solution works in your real operating environment.',
+    color: 'green',
+  },
+  {
+    step: '04',
+    title: 'Store Rollout',
+    description:
+      'We train teams, launch in phases, and monitor adoption so each store follows the same process from day one.',
+    color: 'green',
+  },
+  {
+    step: '05',
+    title: 'Measure & Improve',
+    description:
+      'We track key metrics, refine what is not working, and lock in savings, reduce admin time, and keep execution consistent.',
+    color: 'green',
+  },
+]
+---
+
+<section class="py-20 lg:py-28" data-timeline>
+  <div class="mx-auto max-w-7xl px-6">
+    <SectionHeading
+      label="How we work"
+      title="A delivery model built for retail operations"
+      subtitle="From diagnosis to measurable outcomes — a clear sequence with practical checkpoints at every stage."
+    />
+
+    <!-- Timeline -->
+    <div class="relative mt-16 lg:mt-20">
+
+      <!-- The vertical line (track + fill) -->
+      <div class="absolute left-5 top-0 bottom-0 w-px bg-navy-200/60 lg:left-1/2 lg:-translate-x-px" aria-hidden="true">
+        <div class="timeline-fill absolute top-0 left-0 w-full bg-gradient-to-b from-green-500 to-green-400" style="height: 0%;" data-timeline-fill />
+      </div>
+
+      <!-- Steps -->
+      <ol class="relative space-y-16 lg:space-y-24">
+        {steps.map((item, index) => (
+          <li
+            class="timeline-step group relative"
+            data-timeline-step
+            data-index={index}
+          >
+            <!-- Desktop: alternating layout -->
+            <div class:list={[
+              'relative grid items-center gap-8 lg:grid-cols-2 lg:gap-16',
+            ]}>
+
+              {/* ---- LEFT SIDE ---- */}
+              <div class:list={[
+                'timeline-content',
+                index % 2 === 0
+                  ? 'lg:text-right lg:pr-16'
+                  : 'lg:order-2 lg:pl-16',
+              ]}>
+                {/* Mobile: offset from the timeline line */}
+                <div class="ml-14 lg:ml-0">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-green-600">
+                    Step {item.step}
+                  </p>
+                  <h3 class="mt-2 text-2xl font-bold tracking-tight text-navy-900 lg:text-3xl">
+                    {item.title}
+                  </h3>
+                  <p class="mt-3 max-w-md text-base leading-relaxed text-navy-600 lg:text-lg lg:leading-relaxed">
+                    {item.description}
+                  </p>
+                  {/* Inline content for even steps on desktop */}
+                  <div class:list={[
+                    'hidden lg:block',
+                    index % 2 === 0 ? 'lg:ml-auto' : '',
+                  ]} />
+                </div>
+              </div>
+
+              {/* ---- RIGHT SIDE (mockup) ---- */}
+              <div class:list={[
+                'timeline-mockup',
+                index % 2 === 0
+                  ? 'lg:pl-16'
+                  : 'lg:order-1 lg:pr-16 lg:text-right',
+              ]}>
+                <div class="ml-14 lg:ml-0">
+                  <div class:list={[
+                    'mockup-card relative overflow-hidden rounded-lg border border-navy-100/80 bg-gradient-to-br from-white via-navy-50/40 to-green-50/30 p-5 shadow-sm transition-all duration-500 group-[.is-active]:border-green-200/60 group-[.is-active]:shadow-md',
+                    index % 2 !== 0 ? 'lg:ml-auto' : '',
+                  ]}>
+                    {/* Mockup SVGs */}
+                    {index === 0 && (
+                      <div class="mockup-inner flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                          <div class="h-2 w-2 rounded-full bg-green-400/70" />
+                          <div class="h-1.5 w-16 rounded-full bg-navy-200/50" />
+                          <div class="ml-auto h-1.5 w-10 rounded-full bg-navy-200/40" />
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                          <div class="rounded-md bg-white p-3 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-8 rounded-full bg-red-300/60" />
+                            <div class="mt-2 h-6 w-full rounded bg-red-50" />
+                            <div class="mt-1 h-1 w-10 rounded-full bg-navy-200/40" />
+                          </div>
+                          <div class="rounded-md bg-white p-3 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-8 rounded-full bg-amber-300/60" />
+                            <div class="mt-2 h-6 w-full rounded bg-amber-50" />
+                            <div class="mt-1 h-1 w-10 rounded-full bg-navy-200/40" />
+                          </div>
+                          <div class="rounded-md bg-white p-3 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-8 rounded-full bg-green-400/60" />
+                            <div class="mt-2 h-6 w-full rounded bg-green-50" />
+                            <div class="mt-1 h-1 w-10 rounded-full bg-navy-200/40" />
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 rounded-md bg-green-50/80 px-3 py-2 ring-1 ring-green-200/40">
+                          <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                          <div class="h-1.5 w-24 rounded-full bg-green-300/40" />
+                        </div>
+                      </div>
+                    )}
+                    {index === 1 && (
+                      <div class="mockup-inner flex flex-col gap-3">
+                        <div class="flex items-center gap-2 border-b border-navy-100/50 pb-3">
+                          <div class="h-2 w-2 rounded-full bg-green-400/70" />
+                          <div class="h-1.5 w-20 rounded-full bg-navy-200/50" />
+                        </div>
+                        <div class="space-y-2">
+                          <div class="flex items-center gap-3">
+                            <div class="flex h-5 w-5 items-center justify-center rounded-full bg-green-100 text-[8px] font-bold text-green-700">1</div>
+                            <div class="h-1.5 flex-1 rounded-full bg-green-300/40" />
+                            <div class="h-4 w-4 rounded bg-green-500/20" />
+                          </div>
+                          <div class="flex items-center gap-3">
+                            <div class="flex h-5 w-5 items-center justify-center rounded-full bg-green-100 text-[8px] font-bold text-green-700">2</div>
+                            <div class="h-1.5 flex-1 rounded-full bg-green-300/30" />
+                            <div class="h-4 w-4 rounded bg-green-500/20" />
+                          </div>
+                          <div class="flex items-center gap-3">
+                            <div class="flex h-5 w-5 items-center justify-center rounded-full bg-navy-100 text-[8px] font-bold text-navy-500">3</div>
+                            <div class="h-1.5 flex-1 rounded-full bg-navy-200/40" />
+                            <div class="h-4 w-4 rounded bg-navy-100/60" />
+                          </div>
+                          <div class="flex items-center gap-3">
+                            <div class="flex h-5 w-5 items-center justify-center rounded-full bg-navy-100 text-[8px] font-bold text-navy-500">4</div>
+                            <div class="h-1.5 flex-1 rounded-full bg-navy-200/30" />
+                            <div class="h-4 w-4 rounded bg-navy-100/60" />
+                          </div>
+                        </div>
+                        <div class="mt-1 flex gap-2">
+                          <div class="h-1.5 flex-1 rounded-full bg-green-400/50" />
+                          <div class="h-1.5 flex-1 rounded-full bg-green-400/30" />
+                          <div class="h-1.5 flex-1 rounded-full bg-navy-200/30" />
+                        </div>
+                      </div>
+                    )}
+                    {index === 2 && (
+                      <div class="mockup-inner flex flex-col gap-3">
+                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                          <div class="rounded-md bg-white p-2.5 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-10 rounded-full bg-navy-300/40" />
+                            <div class="mt-1.5 h-1 w-14 rounded-full bg-navy-200/30" />
+                          </div>
+                          <div class="flex flex-col items-center gap-0.5">
+                            <svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                          </div>
+                          <div class="rounded-md bg-white p-2.5 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-10 rounded-full bg-navy-300/40" />
+                            <div class="mt-1.5 h-1 w-14 rounded-full bg-navy-200/30" />
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-center gap-1.5 rounded-md bg-green-50/80 py-2 ring-1 ring-green-200/40">
+                          <div class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+                          <div class="h-1.5 w-20 rounded-full bg-green-300/50" />
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                          <div class="rounded-md bg-white p-2.5 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-8 rounded-full bg-navy-300/40" />
+                            <div class="mt-1.5 h-1 w-12 rounded-full bg-navy-200/30" />
+                          </div>
+                          <div class="rounded-md bg-white p-2.5 shadow-sm ring-1 ring-navy-100/60">
+                            <div class="h-1.5 w-8 rounded-full bg-navy-300/40" />
+                            <div class="mt-1.5 h-1 w-12 rounded-full bg-navy-200/30" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    {index === 3 && (
+                      <div class="mockup-inner flex flex-col gap-3">
+                        <div class="flex items-center gap-2 border-b border-navy-100/50 pb-3">
+                          <div class="h-2 w-2 rounded-full bg-green-400/70" />
+                          <div class="h-1.5 w-14 rounded-full bg-navy-200/50" />
+                          <div class="ml-auto flex gap-1">
+                            <div class="h-2 w-2 rounded-full bg-green-400" />
+                            <div class="h-2 w-2 rounded-full bg-green-400" />
+                            <div class="h-2 w-2 rounded-full bg-amber-300" />
+                            <div class="h-2 w-2 rounded-full bg-navy-200" />
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                          {[1,2,3,4].map((i) => (
+                            <div class="flex flex-col items-center gap-1.5 rounded-md bg-white p-2 shadow-sm ring-1 ring-navy-100/60">
+                              <svg class="h-5 w-5 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                              <div class="h-1 w-6 rounded-full bg-navy-200/40" />
+                              <div class:list={['h-1.5 w-8 rounded-full', i <= 2 ? 'bg-green-400/50' : i === 3 ? 'bg-amber-300/50' : 'bg-navy-200/30']} />
+                            </div>
+                          ))}
+                        </div>
+                        <div class="flex gap-2">
+                          <div class="h-1.5 w-6 rounded-full bg-green-400/50" />
+                          <div class="h-1.5 w-16 rounded-full bg-navy-200/30" />
+                        </div>
+                      </div>
+                    )}
+                    {index === 4 && (
+                      <div class="mockup-inner flex flex-col gap-3">
+                        <div class="flex items-end gap-1.5 h-16 px-1">
+                          {[35, 42, 38, 55, 48, 62, 58, 72, 68, 78].map((h) => (
+                            <div class="flex-1 rounded-t bg-green-400/40 transition-all" style={`height: ${h}%`} />
+                          ))}
+                        </div>
+                        <div class="flex items-center gap-2 rounded-md bg-green-50/80 px-3 py-2 ring-1 ring-green-200/40">
+                          <svg class="h-4 w-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                          <div class="h-1.5 w-20 rounded-full bg-green-300/50" />
+                          <div class="ml-auto h-1.5 w-8 rounded-full bg-green-500/40" />
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                          <div class="rounded-md bg-white p-2 text-center shadow-sm ring-1 ring-navy-100/60">
+                            <div class="mx-auto h-1 w-6 rounded-full bg-green-400/50" />
+                            <div class="mx-auto mt-1.5 h-1 w-10 rounded-full bg-navy-200/30" />
+                          </div>
+                          <div class="rounded-md bg-white p-2 text-center shadow-sm ring-1 ring-navy-100/60">
+                            <div class="mx-auto h-1 w-6 rounded-full bg-green-400/50" />
+                            <div class="mx-auto mt-1.5 h-1 w-10 rounded-full bg-navy-200/30" />
+                          </div>
+                          <div class="rounded-md bg-white p-2 text-center shadow-sm ring-1 ring-navy-100/60">
+                            <div class="mx-auto h-1 w-6 rounded-full bg-green-400/50" />
+                            <div class="mx-auto mt-1.5 h-1 w-10 rounded-full bg-navy-200/30" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ---- TIMELINE NODE (centered on the line) ---- */}
+            <div class="absolute left-5 top-0 -translate-x-1/2 lg:left-1/2" aria-hidden="true">
+              {/* Glow ring */}
+              <div class="node-glow absolute -inset-2 rounded-full bg-green-400/0 blur-md transition-all duration-700 group-[.is-active]:bg-green-400/30" />
+              {/* Outer ring */}
+              <div class="node-ring relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy-200 bg-white shadow-sm transition-all duration-500 group-[.is-active]:border-green-500 group-[.is-active]:shadow-lg group-[.is-active]:shadow-green-500/20">
+                {/* Step number */}
+                <span class="text-xs font-bold text-navy-400 transition-colors duration-500 group-[.is-active]:text-green-600">
+                  {item.step}
+                </span>
+              </div>
+            </div>
+
+          </li>
+        ))}
+      </ol>
+
+      {/* End node */}
+      <div class="absolute left-5 bottom-0 -translate-x-1/2 translate-y-8 lg:left-1/2" aria-hidden="true" data-timeline-end>
+        <div class="node-glow absolute -inset-2 rounded-full bg-green-400/0 blur-md transition-all duration-700" />
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-navy-200 bg-white shadow-sm transition-all duration-500">
+          <svg class="h-5 w-5 text-navy-300 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 text-center">
+      <Button href="/contact" size="lg">Get your implementation blueprint</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Timeline content entrance animations */
+  .timeline-step .timeline-content,
+  .timeline-step .timeline-mockup {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .timeline-step.is-active .timeline-content,
+  .timeline-step.is-active .timeline-mockup {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .timeline-step.is-active .timeline-mockup {
+    transition-delay: 0.15s;
+  }
+
+  /* Mockup card subtle hover */
+  .mockup-card {
+    transform: translateY(0);
+  }
+  .timeline-step.is-active .mockup-card {
+    animation: mockup-float 6s ease-in-out infinite;
+  }
+
+  @keyframes mockup-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Desktop alternating slide direction */
+  @media (min-width: 1024px) {
+    .timeline-step:nth-child(odd) .timeline-content {
+      transform: translateX(-24px);
+    }
+    .timeline-step:nth-child(odd) .timeline-mockup {
+      transform: translateX(24px);
+    }
+    .timeline-step:nth-child(even) .timeline-content {
+      transform: translateX(24px);
+    }
+    .timeline-step:nth-child(even) .timeline-mockup {
+      transform: translateX(-24px);
+    }
+
+    .timeline-step.is-active .timeline-content,
+    .timeline-step.is-active .timeline-mockup {
+      transform: translateX(0);
+    }
+  }
+</style>
+
+<script>
+  function initTimeline() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-timeline]')
+
+    sections.forEach((section) => {
+      if (section.dataset.timelineReady === 'true') return
+      section.dataset.timelineReady = 'true'
+
+      const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-timeline-step]'))
+      const fill = section.querySelector<HTMLElement>('[data-timeline-fill]')
+      const endNode = section.querySelector<HTMLElement>('[data-timeline-end]')
+
+      if (!steps.length || !fill) return
+
+      // Track which steps are active
+      const activeSteps = new Set<number>()
+
+      // IntersectionObserver for step activation
+      const stepObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target as HTMLElement
+            const index = Number(el.dataset.index ?? 0)
+
+            if (entry.isIntersecting) {
+              activeSteps.add(index)
+              el.classList.add('is-active')
+            }
+          })
+
+          updateFill()
+        },
+        {
+          threshold: 0.25,
+          rootMargin: '-10% 0px -15% 0px',
+        }
+      )
+
+      steps.forEach((step) => stepObserver.observe(step))
+
+      // Update the fill line height based on active steps
+      function updateFill() {
+        if (!fill || !steps.length) return
+
+        const maxActive = Math.max(...activeSteps, -1)
+        if (maxActive < 0) {
+          fill.style.height = '0%'
+          return
+        }
+
+        const sectionRect = section.querySelector('ol')!.getBoundingClientRect()
+        const sectionTop = sectionRect.top
+        const sectionHeight = sectionRect.height
+
+        const activeStep = steps[maxActive]
+        if (!activeStep) return
+
+        const stepRect = activeStep.getBoundingClientRect()
+        const stepCenter = stepRect.top + stepRect.height * 0.5
+
+        const progress = Math.min(1, Math.max(0, (stepCenter - sectionTop) / sectionHeight))
+        fill.style.height = `${progress * 100}%`
+
+        // Activate end node if all steps are active
+        if (endNode && maxActive === steps.length - 1) {
+          endNode.querySelector('.node-glow')?.classList.add('!bg-green-400/30')
+          const ring = endNode.querySelector('div:last-child')
+          if (ring) {
+            ring.classList.add('!border-green-500', '!shadow-lg', '!shadow-green-500/20')
+          }
+          const icon = endNode.querySelector('svg')
+          if (icon) {
+            icon.classList.add('!text-green-600')
+          }
+        }
+      }
+    })
+  }
+
+  initTimeline()
+  document.addEventListener('astro:after-swap', initTimeline)
+</script>

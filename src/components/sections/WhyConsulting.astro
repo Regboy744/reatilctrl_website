@@ -1,0 +1,174 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro'
+
+const reasons = [
+  {
+    title: 'Every stack is different',
+    usualWay: 'One-size-fits-all software that forces you to change how you work.',
+    ourWay: 'We adapt to your existing tools and build around how your team actually operates.',
+    gradient: 'from-violet-50/60 via-white to-indigo-50/40',
+    iconBg: 'bg-violet-100',
+    iconColor: 'text-violet-600',
+    icon: 'puzzle',
+  },
+  {
+    title: 'Adoption is the real bottleneck',
+    usualWay: 'Build it, hand it over, and hope teams actually use it.',
+    ourWay: 'We train teams, define ownership, and stay until routines stick.',
+    gradient: 'from-amber-50/60 via-white to-orange-50/40',
+    iconBg: 'bg-amber-100',
+    iconColor: 'text-amber-600',
+    icon: 'people',
+  },
+  {
+    title: 'You buy outcomes, not licenses',
+    usualWay: 'Pay monthly for software seats whether results come or not.',
+    ourWay: 'Pay for measurable results: lower costs, faster decisions, cleaner execution.',
+    gradient: 'from-emerald-50/60 via-white to-green-50/40',
+    iconBg: 'bg-green-100',
+    iconColor: 'text-green-600',
+    icon: 'target',
+  },
+]
+---
+
+<section class="py-20 lg:py-28" data-why-consulting>
+  <div class="mx-auto max-w-7xl px-6">
+    <SectionHeading
+      label="Why consulting"
+      title="Implementation is a business change project"
+      subtitle="Technology matters, but process design and team adoption are what unlock the financial result."
+    />
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {
+        reasons.map((reason, index) => (
+          <article
+            class="why-card group relative flex flex-col overflow-hidden rounded-lg border border-navy-100/80 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-green-200 hover:shadow-lg hover:shadow-green-500/10"
+            data-why-card
+            data-index={index}
+          >
+            {/* Top gradient strip */}
+            <div class:list={['h-1 w-full bg-gradient-to-r', reason.gradient]} />
+
+            <div class="flex flex-1 flex-col p-7">
+              {/* Icon */}
+              <div class="mb-5">
+                <div class="icon-wrapper relative inline-flex">
+                  <div class="icon-glow absolute -inset-2 rounded-xl bg-green-400/0 blur-md transition-all duration-500 group-hover:bg-green-400/15" />
+                  <div class:list={[
+                    'relative flex h-12 w-12 items-center justify-center rounded-lg transition-transform duration-500 group-hover:scale-110',
+                    reason.iconBg,
+                  ]}>
+                    {reason.icon === 'puzzle' && (
+                      <svg class:list={['h-6 w-6', reason.iconColor]} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                      </svg>
+                    )}
+                    {reason.icon === 'people' && (
+                      <svg class:list={['h-6 w-6', reason.iconColor]} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                      </svg>
+                    )}
+                    {reason.icon === 'target' && (
+                      <svg class:list={['h-6 w-6', reason.iconColor]} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Title */}
+              <h3 class="text-xl font-bold tracking-tight text-navy-900">
+                {reason.title}
+              </h3>
+
+              {/* Before / After comparison */}
+              <div class="mt-5 flex flex-1 flex-col gap-3">
+                {/* The usual way */}
+                <div class="flex gap-3 rounded-md bg-red-50/60 px-4 py-3 ring-1 ring-red-100/80">
+                  <div class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100">
+                    <svg class="h-3 w-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </div>
+                  <p class="text-sm leading-relaxed text-navy-600">
+                    {reason.usualWay}
+                  </p>
+                </div>
+
+                {/* Our way */}
+                <div class="flex gap-3 rounded-md bg-green-50/60 px-4 py-3 ring-1 ring-green-200/60">
+                  <div class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100">
+                    <svg class="h-3 w-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <p class="text-sm font-medium leading-relaxed text-navy-800">
+                    {reason.ourWay}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-card {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .why-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .why-card[data-index="1"].is-visible {
+    transition-delay: 0.12s;
+  }
+
+  .why-card[data-index="2"].is-visible {
+    transition-delay: 0.24s;
+  }
+</style>
+
+<script>
+  function initWhyConsulting() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-why-consulting]')
+
+    sections.forEach((section) => {
+      if (section.dataset.whyReady === 'true') return
+      section.dataset.whyReady = 'true'
+
+      const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-why-card]'))
+      if (!cards.length) return
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              (entry.target as HTMLElement).classList.add('is-visible')
+            }
+          })
+        },
+        {
+          threshold: 0.15,
+          rootMargin: '-5% 0px -5% 0px',
+        }
+      )
+
+      cards.forEach((card) => observer.observe(card))
+    })
+  }
+
+  initWhyConsulting()
+  document.addEventListener('astro:after-swap', initWhyConsulting)
+</script>

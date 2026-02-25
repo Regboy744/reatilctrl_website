@@ -9,9 +9,9 @@ interface Props {
 const { vimeoId = '' } = Astro.props
 ---
 
-<section data-hero class="relative py-6 lg:py-7 xl:py-9">
-  <div class="mx-auto w-full px-7 lg:px-8">
-    <div class="hero-gradient relative overflow-hidden rounded-[2rem] border border-navy-800/70 px-7 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-40 xl:py-12">
+<section data-hero class="relative py-3">
+  <div class="mx-auto w-full px-3">
+    <div class="hero-gradient relative overflow-hidden rounded-xl border border-navy-800/70 px-4 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-40 xl:py-12">
       <!-- Dot grid overlay -->
       <div class="hero-dot-grid pointer-events-none absolute inset-0" />
 
@@ -40,17 +40,16 @@ const { vimeoId = '' } = Astro.props
                 class="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-green-400"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-green-400" />
-                For Irish Retailers
+                Implementation consulting for Irish retailers
               </span>
             </div>
 
         <!-- Headline -->
             <h1
-              class="anim-fade-in-up anim-delay-100 mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-6xl"
+              class="anim-fade-in-up anim-delay-100 mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl xl:text-5xl"
             >
-              Stop Losing Money
-              <span class="relative">
-                <span class="relative z-10">on Every Order.</span>
+              Want to turn operational headaches into real <span class="relative">
+                <span class="relative z-10">profit?</span>
                 <!-- Underline accent -->
                 <span
                   class="absolute -bottom-1 left-0 -z-0 h-3 w-full bg-green-500/20 sm:-bottom-1.5 sm:h-4"
@@ -61,10 +60,9 @@ const { vimeoId = '' } = Astro.props
 
         <!-- Subtitle -->
             <p
-              class="anim-fade-in-up anim-delay-200 mt-6 max-w-lg text-lg leading-relaxed text-navy-300 sm:text-xl"
+              class="anim-fade-in-up anim-delay-200 mt-6 max-w-xl text-lg leading-relaxed text-navy-300 sm:text-xl"
             >
-              Retail Ctrl automates supplier price comparison, invoice processing,
-              and selling price management — so you keep more of every euro.
+              We help you fix the small, daily frustrations that add up to big margin losses at month-end.
             </p>
 
         <!-- CTAs -->
@@ -72,13 +70,13 @@ const { vimeoId = '' } = Astro.props
               class="anim-fade-in-up anim-delay-300 mt-8 flex flex-wrap items-center gap-4"
             >
               <Button href="/contact" variant="primary" size="lg">
-                Book a Free Consultation
+                Book a strategy call
               </Button>
               <a
                 href="/solutions"
                 class="group inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-navy-300 transition-colors hover:text-white"
               >
-                See All Solutions
+                See what we implement
                 <svg
                   class="h-4 w-4 transition-transform group-hover:translate-x-1"
                   fill="none"
@@ -93,6 +91,12 @@ const { vimeoId = '' } = Astro.props
                   />
                 </svg>
               </a>
+            </div>
+
+            <div class="anim-fade-in-up anim-delay-400 mt-6 flex flex-wrap gap-2">
+              <span class="rounded-full border border-navy-700 bg-navy-900/60 px-3 py-1 text-xs font-medium text-navy-300">Workflow audit</span>
+              <span class="rounded-full border border-navy-700 bg-navy-900/60 px-3 py-1 text-xs font-medium text-navy-300">System integration</span>
+              <span class="rounded-full border border-navy-700 bg-navy-900/60 px-3 py-1 text-xs font-medium text-navy-300">Store rollout & training</span>
             </div>
 
         <!-- Social proof -->
@@ -115,8 +119,8 @@ const { vimeoId = '' } = Astro.props
                 </div>
               </div>
               <div class="text-sm text-navy-400">
-                <span class="font-semibold text-navy-200">Trusted by retail groups</span>
-                saving 6-7 figures annually
+                <span class="font-semibold text-navy-200">Built for independent groups</span>
+                from 2 to 20+ stores
               </div>
             </div>
           </div>

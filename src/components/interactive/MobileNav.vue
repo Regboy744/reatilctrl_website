@@ -3,7 +3,7 @@
     <!-- Hamburger button -->
     <button
       @click="isOpen = !isOpen"
-      class="flex h-10 w-10 items-center justify-center rounded-lg text-navy-600 transition-colors duration-300 hover:bg-navy-50"
+      class="flex h-10 w-10 items-center justify-center rounded-md text-navy-600 transition-colors duration-300 hover:bg-navy-50"
       :aria-label="isOpen ? 'Close menu' : 'Open menu'"
       :aria-expanded="isOpen"
     >
@@ -57,7 +57,7 @@
             <li v-for="link in navLinks" :key="link.href">
               <a
                 :href="link.href"
-                class="block rounded-lg px-4 py-3 text-base font-medium text-navy-700 transition-colors hover:bg-navy-50 hover:text-navy-900"
+                class="block rounded-md px-4 py-3 text-base font-medium text-navy-700 transition-colors hover:bg-navy-50 hover:text-navy-900"
                 @click="isOpen = false"
               >
                 {{ link.label }}
@@ -66,16 +66,10 @@
           </ul>
           <div class="mt-6 space-y-3 border-t border-navy-100 pt-6">
             <a
-              href="https://app.retailctrl.com"
-              class="block rounded-lg px-4 py-3 text-center text-base font-medium text-navy-700 transition-colors hover:bg-navy-50"
-            >
-              Sign In
-            </a>
-            <a
               href="/contact"
-              class="block rounded-lg bg-green-600 px-4 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-green-700"
+              class="block rounded-md bg-green-600 px-4 py-3 text-center text-base font-semibold text-white transition-colors hover:bg-green-700"
             >
-              Book a Demo
+              Book a strategy call
             </a>
           </div>
         </nav>

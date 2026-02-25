@@ -6,7 +6,7 @@
     <!-- Success message -->
     <div
       v-if="submitted"
-      class="rounded-lg border border-green-200 bg-green-50 p-6 text-center"
+      class="rounded-md border border-green-200 bg-green-50 p-6 text-center"
     >
       <p class="text-lg font-semibold text-green-800">
         Thank you for getting in touch.
@@ -30,7 +30,7 @@
             v-model="form.name"
             type="text"
             required
-            class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+            class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
             placeholder="John Murphy"
           />
         </div>
@@ -46,7 +46,7 @@
             v-model="form.email"
             type="email"
             required
-            class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+            class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
             placeholder="john@example.com"
           />
         </div>
@@ -64,7 +64,7 @@
             id="company"
             v-model="form.company"
             type="text"
-            class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+            class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
             placeholder="Murphy's Centra Group"
           />
         </div>
@@ -78,7 +78,7 @@
           <select
             id="stores"
             v-model="form.stores"
-            class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+            class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
           >
             <option value="">Select...</option>
             <option value="1">1 store</option>
@@ -100,18 +100,15 @@
         <select
           id="interest"
           v-model="form.interest"
-          class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+          class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
         >
           <option value="">Select...</option>
-          <option value="procurement">Procurement Automation (Price Check)</option>
-          <option value="price-management">Price Management</option>
-          <option value="invoice-processing">Invoice Processing (OCR)</option>
-          <option value="price-changes">Price Change Automation</option>
-          <option value="cost-retrieval">Cost Retrieval</option>
-          <option value="consulting">Consulting & Analytics</option>
-          <option value="integration">Systems Integration</option>
-          <option value="custom-dev">Custom Development</option>
-          <option value="full-solution">Full Solution (multiple products)</option>
+          <option value="diagnostic">Diagnostic Sprint</option>
+          <option value="procurement">Procurement Workflow Implementation</option>
+          <option value="price-management">Price Management Implementation</option>
+          <option value="invoice-processing">Invoice Automation Implementation</option>
+          <option value="price-changes">Price Change Rollout</option>
+          <option value="multi-phase">Multi-Phase Implementation Program</option>
           <option value="other">Other</option>
         </select>
       </div>
@@ -127,15 +124,15 @@
           id="message"
           v-model="form.message"
           rows="4"
-          class="w-full rounded-lg border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
-          placeholder="How many suppliers do you use? What problems are costing you the most time or money?"
+          class="w-full rounded-md border border-navy-200 px-4 py-3 text-navy-900 transition-colors focus:border-green-500 focus:ring-2 focus:ring-green-500/20 focus:outline-none"
+          placeholder="What systems do you use today, and where are the biggest process bottlenecks?"
         ></textarea>
       </div>
 
       <button
         type="submit"
         :disabled="loading"
-        class="w-full cursor-pointer rounded-lg bg-green-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+        class="w-full cursor-pointer rounded-md bg-green-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {{ loading ? 'Sending...' : 'Send Message' }}
       </button>
@@ -143,7 +140,7 @@
       <!-- Error message -->
       <div
         v-if="errorMsg"
-        class="rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700"
+        class="rounded-md border border-red-200 bg-red-50 p-4 text-center text-sm text-red-700"
       >
         {{ errorMsg }}
       </div>

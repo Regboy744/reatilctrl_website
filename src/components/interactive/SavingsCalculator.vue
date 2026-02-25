@@ -1,8 +1,8 @@
 <template>
-  <div class="rounded-2xl border border-navy-100 bg-white p-6 shadow-lg sm:p-8">
-    <h3 class="text-2xl font-bold text-navy-900">Estimate Your Savings</h3>
+  <div class="rounded-lg border border-navy-100 bg-white p-6 shadow-lg sm:p-8">
+    <h3 class="text-2xl font-bold text-navy-900">Estimate your potential impact</h3>
     <p class="mt-2 text-navy-500">
-      See how much Retail Ctrl could save your business. Adjust the sliders to match your operation.
+      Use this quick model to estimate the upside of implementing stronger procurement, pricing, and invoice workflows.
     </p>
 
     <!-- Inputs -->
@@ -10,8 +10,8 @@
       <!-- Number of stores -->
       <div>
         <div class="flex items-center justify-between">
-          <label class="text-sm font-semibold text-navy-800">Number of Stores</label>
-          <span class="rounded-lg bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
+          <label class="text-sm font-semibold text-navy-800">Number of stores</label>
+          <span class="rounded-md bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
             {{ stores }}
           </span>
         </div>
@@ -32,8 +32,8 @@
       <!-- Weekly order value per store -->
       <div>
         <div class="flex items-center justify-between">
-          <label class="text-sm font-semibold text-navy-800">Avg Weekly Order per Store</label>
-          <span class="rounded-lg bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
+          <label class="text-sm font-semibold text-navy-800">Average weekly order per store</label>
+          <span class="rounded-md bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
             &euro;{{ weeklyOrder.toLocaleString() }}
           </span>
         </div>
@@ -54,8 +54,8 @@
       <!-- Number of suppliers -->
       <div>
         <div class="flex items-center justify-between">
-          <label class="text-sm font-semibold text-navy-800">Number of Suppliers</label>
-          <span class="rounded-lg bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
+          <label class="text-sm font-semibold text-navy-800">Number of suppliers</label>
+          <span class="rounded-md bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
             {{ suppliers }}
           </span>
         </div>
@@ -76,8 +76,8 @@
       <!-- Hours per week on manual ordering -->
       <div>
         <div class="flex items-center justify-between">
-          <label class="text-sm font-semibold text-navy-800">Hours/Week on Manual Ordering (per store)</label>
-          <span class="rounded-lg bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
+          <label class="text-sm font-semibold text-navy-800">Manual ordering hours per week (per store)</label>
+          <span class="rounded-md bg-navy-50 px-3 py-1 text-sm font-bold text-navy-900">
             {{ manualHours }}h
           </span>
         </div>
@@ -101,12 +101,12 @@
 
     <!-- Results -->
     <div class="space-y-6">
-      <h4 class="text-lg font-bold text-navy-900">Your Estimated Annual Savings</h4>
+      <h4 class="text-lg font-bold text-navy-900">Your estimated annual impact</h4>
 
       <!-- Procurement savings -->
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="font-semibold text-navy-800">Procurement Savings</p>
+          <p class="font-semibold text-navy-800">Procurement savings</p>
           <p class="mt-0.5 text-sm text-navy-500">
             Better prices through automated supplier comparison
           </p>
@@ -119,9 +119,9 @@
       <!-- Time savings -->
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="font-semibold text-navy-800">Time Savings</p>
+          <p class="font-semibold text-navy-800">Time savings</p>
           <p class="mt-0.5 text-sm text-navy-500">
-            {{ timeSavedHoursPerYear.toLocaleString() }} hours/year freed up across all stores
+            {{ timeSavedHoursPerYear.toLocaleString() }} hours per year freed up across all stores
           </p>
         </div>
         <span class="shrink-0 text-lg font-bold text-green-600">
@@ -132,7 +132,7 @@
       <!-- Invoice error savings -->
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="font-semibold text-navy-800">Invoice Error Recovery</p>
+          <p class="font-semibold text-navy-800">Invoice error recovery</p>
           <p class="mt-0.5 text-sm text-navy-500">
             Catch overcharges and mismatches with OCR processing
           </p>
@@ -143,16 +143,16 @@
       </div>
 
       <!-- Total -->
-      <div class="rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 p-5 text-white">
+      <div class="rounded-md bg-gradient-to-r from-navy-900 to-navy-800 p-5 text-white">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-medium text-navy-300">Estimated Total Annual Savings</p>
+            <p class="text-sm font-medium text-navy-300">Estimated total annual savings</p>
             <p class="mt-1 text-3xl font-extrabold sm:text-4xl">
               &euro;{{ totalSavings.toLocaleString() }}
             </p>
           </div>
           <div class="text-right">
-            <p class="text-sm font-medium text-navy-300">Per Month</p>
+            <p class="text-sm font-medium text-navy-300">Per month</p>
             <p class="mt-1 text-xl font-bold text-green-400">
               &euro;{{ monthlySavings.toLocaleString() }}
             </p>
@@ -167,9 +167,9 @@
       <div class="text-center">
         <a
           href="/contact"
-          class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700"
+          class="inline-flex items-center gap-2 rounded-md bg-green-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-green-700"
         >
-          Book a Call to Confirm Your Savings
+          Book a strategy call to validate your estimate
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

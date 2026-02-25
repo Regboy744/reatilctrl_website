@@ -13,13 +13,13 @@ const solutions = (await getCollection('solutions')).sort(
 ---
 
 <BaseLayout
-  title="Solutions"
-  description="Procurement automation, price management, invoice processing, and more — purpose-built for Irish retailers."
+  title="Core Implementations"
+  description="Procurement, pricing, and invoicing implementations for independent retail groups."
 >
   <Hero
-    title="Solutions Built for Retail"
-    subtitle="Every tool is designed to solve a specific problem that costs you money. Most clients use several together for maximum impact."
-    cta={{ label: 'Book a Demo', href: '/contact' }}
+    title="Core Implementations"
+    subtitle="These are the main implementation areas we deliver to reduce hidden margin leakage and manual load across your group."
+    cta={{ label: 'Discuss your rollout plan', href: '/contact' }}
   />
 
   <section class="py-20 lg:py-28">
@@ -32,7 +32,7 @@ const solutions = (await getCollection('solutions')).sort(
               class="flex flex-col"
             >
               <Badge variant="green" class="mb-4 self-start">
-                SaaS
+                Implementation
               </Badge>
               <h3 class="text-xl font-bold text-navy-900">
                 {solution.data.title}
@@ -48,10 +48,10 @@ const solutions = (await getCollection('solutions')).sort(
                   <p class="text-2xl font-bold text-navy-900">
                     {solution.data.resultStat}
                   </p>
-                  <p class="text-xs text-navy-500">Typical result</p>
+                  <p class="text-xs text-navy-500">Typical impact</p>
                 </div>
                 <span class="inline-flex items-center gap-1 text-sm font-semibold text-green-600 transition-transform group-hover:translate-x-1">
-                  Learn more &rarr;
+                  View implementation &rarr;
                 </span>
               </div>
             </Card>

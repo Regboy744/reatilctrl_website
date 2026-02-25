@@ -3,7 +3,6 @@ import { getCollection, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Hero from '../../components/sections/Hero.astro'
 import FeatureList from '../../components/sections/FeatureList.astro'
-import Button from '../../components/ui/Button.astro'
 import CTA from '../../components/layout/CTA.astro'
 
 export async function getStaticPaths() {
@@ -22,7 +21,7 @@ const { Content } = await render(entry)
   <Hero
     title={entry.data.title}
     subtitle={entry.data.tagline}
-    cta={{ label: 'Book a Demo', href: '/contact' }}
+    cta={{ label: 'Book a strategy call', href: '/contact' }}
   />
 
   <!-- Problem -->
@@ -31,16 +30,16 @@ const { Content } = await render(entry)
       <div class="grid items-start gap-12 lg:grid-cols-2">
         <div>
           <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-green-600">
-            The Problem
+            Operational challenge
           </p>
           <h2 class="text-2xl font-bold text-navy-900 sm:text-3xl">
-            Why This Matters
+            Why this needs implementation
           </h2>
           <p class="mt-4 text-lg leading-relaxed text-navy-600">
             {entry.data.problem}
           </p>
         </div>
-        <div class="rounded-xl bg-green-50 p-8">
+        <div class="rounded-lg bg-green-50 p-8">
           <p class="text-5xl font-extrabold text-green-600">
             {entry.data.resultStat}
           </p>
@@ -55,18 +54,18 @@ const { Content } = await render(entry)
   <!-- Features -->
   <section class="bg-navy-50 py-16 lg:py-20">
     <div class="mx-auto max-w-7xl px-6">
-      <FeatureList features={entry.data.features} title="What It Does" />
+      <FeatureList features={entry.data.features} title="How We Implement It" />
     </div>
   </section>
 
   <!-- Benefits -->
   <section class="py-16 lg:py-20">
     <div class="mx-auto max-w-7xl px-6">
-      <h2 class="mb-8 text-2xl font-bold text-navy-900">Key Benefits</h2>
+      <h2 class="mb-8 text-2xl font-bold text-navy-900">Expected Outcomes</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         {
           entry.data.benefits.map((benefit: string) => (
-            <div class="flex items-start gap-3 rounded-lg border border-navy-100 bg-white p-4">
+             <div class="flex items-start gap-3 rounded-md border border-navy-100 bg-white p-4">
               <svg
                 class="mt-0.5 h-5 w-5 shrink-0 text-green-600"
                 fill="none"
@@ -98,7 +97,7 @@ const { Content } = await render(entry)
   </section>
 
   <CTA
-    title={`Ready to get started with ${entry.data.title}?`}
-    subtitle="Book a free consultation. We'll show you exactly how it works and what you can expect to save."
+    title={`Want ${entry.data.title} implemented in your group?`}
+    subtitle="Book a strategy call and we'll scope rollout phases, dependencies, and expected impact."
   />
 </BaseLayout>

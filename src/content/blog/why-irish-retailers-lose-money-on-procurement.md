@@ -56,4 +56,4 @@ If you're ordering from multiple suppliers and not using automated price compari
 
 ---
 
-*Want to see what your group could save? [Try our savings calculator](/pricing) or [book a free consultation](/contact).*
+*Want to see what your group could save? [Try our impact estimator](/pricing) or [book a strategy call](/contact).*

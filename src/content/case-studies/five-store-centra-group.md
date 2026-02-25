@@ -11,13 +11,13 @@ published: false
 
 This 5-store Centra group in the greater Dublin area was ordering from Musgrave, Barry Group, and one local supplier. With over 4,000 active SKUs across the three suppliers, the store managers had no way to compare prices systematically. They defaulted to ordering from the "usual" supplier for each category — leaving significant savings on the table.
 
-Additionally, the accounts team was spending two full days per week manually entering invoices into Sage. With roughly 150 invoices per week across the five stores, this was a major time drain and a constant source of data entry errors.
+Additionally, the accounts team was spending two full days per week entering invoices into Sage manually. With roughly 150 invoices per week across the five stores, this was a major time drain and a constant source of data entry errors.
 
 ## The Solution
 
-- **Procurement Automation** — all three suppliers connected, daily price comparisons across the full product range
-- **Invoice Processing (OCR)** — Musgrave and Barry Group invoices scanned and auto-categorised for Sage bulk upload
-- **Cost Retrieval** — automated cost feeds enabling head office to plan pricing centrally
+- **Procurement workflow implementation** — all three suppliers connected, daily price comparisons across the full product range
+- **Invoice automation implementation** — Musgrave and Barry Group invoices scanned and categorised for Sage bulk upload
+- **Price management implementation** — central pricing process introduced to improve consistency across stores
 
 ## The Results
 

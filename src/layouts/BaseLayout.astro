@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = 'Retail Ctrl helps independent retailers automate purchasing, optimise pricing, and eliminate manual paperwork — saving hundreds of thousands per year.',
+  description = 'Retail Ctrl helps independent retailers implement margin systems for procurement, pricing, invoicing, and reporting.',
   ogImage = '/images/og-image.png',
 } = Astro.props
 
@@ -29,7 +29,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
@@ -55,11 +55,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
       type="application/ld+json"
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'Organization',
+        '@type': 'ProfessionalService',
         name: 'Retail Ctrl',
         url: 'https://retailctrl.com',
         description:
-          'Retail technology solutions for independent retailers — procurement automation, price management, invoice processing.',
+          'Retail consulting and implementation services for independent retailers — procurement workflows, price management, invoice automation, and systems integration.',
         areaServed: 'IE',
       })}
     />

@@ -4,19 +4,27 @@ import HomeHero from '../components/sections/HomeHero.astro'
 import ProblemStatement from '../components/sections/ProblemStatement.astro'
 import SolutionGrid from '../components/sections/SolutionGrid.astro'
 import Stats from '../components/sections/Stats.astro'
-import LogoBanner from '../components/sections/LogoBanner.astro'
-import Testimonials from '../components/sections/Testimonials.astro'
+import WhyConsulting from '../components/sections/WhyConsulting.astro'
+import ImplementationProcess from '../components/sections/ImplementationProcess.astro'
 import CTA from '../components/layout/CTA.astro'
 import ScrollReveal from '../components/interactive/ScrollReveal.astro'
 ---
 
-<BaseLayout title="Take Control of Your Retail Margins">
+<BaseLayout title="Retail Implementation Consulting">
   <HomeHero />
 
   <ProblemStatement />
 
   <ScrollReveal>
+    <WhyConsulting />
+  </ScrollReveal>
+
+  <ScrollReveal>
     <SolutionGrid />
+  </ScrollReveal>
+
+  <ScrollReveal>
+    <ImplementationProcess />
   </ScrollReveal>
 
   <ScrollReveal>
@@ -24,14 +32,10 @@ import ScrollReveal from '../components/interactive/ScrollReveal.astro'
   </ScrollReveal>
 
   <ScrollReveal>
-    <LogoBanner />
-  </ScrollReveal>
-
-  <ScrollReveal>
-    <Testimonials />
-  </ScrollReveal>
-
-  <ScrollReveal>
-    <CTA />
+    <CTA
+      title="Try a 7-Day Implementation, Free"
+      subtitle="Pick one of our core implementations. We’ll set it up in one store and you can see the results for 7 days, completely free. No commitments, no upfront costs."
+      buttonLabel="Start Your Free Trial"
+    />
   </ScrollReveal>
 </BaseLayout>

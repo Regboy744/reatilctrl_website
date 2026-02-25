@@ -1,31 +1,31 @@
 ---
 title: Consulting & Data Analytics
-summary: ML-powered product categorisation, data analysis on millions of records, and strategic advice on margin improvement and operational efficiency.
+summary: Data modelling, analytics, and strategic advisory that support retail implementation decisions and rollout governance.
 icon: analytics
 order: 1
 ---
 
 ## Retail Intelligence, Not Just Data
 
-You have data. What you need is insight. Our consulting and analytics services turn your raw supplier data, sales figures, and product catalogues into actionable intelligence.
+You have data. What you need is operational clarity. Our consulting and analytics services turn supplier, pricing, and sales data into implementation decisions leadership can act on.
 
 ### What We Offer
 
 **Product Categorisation**
-We classify your suppliers' product catalogues by brand standards — Centra, SuperValu, or your own custom categories — using machine learning integrated with AI. Our infrastructure handles millions of product records efficiently.
+We classify supplier catalogues by your commercial model so category-level reporting, margin governance, and pricing logic all use the same structure.
 
 **Data Analysis & Reporting**
-Deep analysis of your purchasing patterns, supplier pricing trends, margin performance, and operational inefficiencies. We find the money you are leaving on the table.
+We analyse purchasing patterns, supplier trends, and process performance to show where margin and time are being lost, and where implementation effort should start.
 
 **Strategic Consulting**
 - Margin improvement strategies tailored to your group
 - Supplier negotiation support backed by data
-- Operational efficiency recommendations
+- Operational efficiency recommendations tied to rollout phases
 - Category management advice
 
 ### Who Is This For?
 
-- Store groups wanting to understand their data before committing to software
+- Store groups wanting to set implementation priorities with confidence
 - Retailers preparing for supplier negotiations
 - Groups looking to restructure their product categories for better reporting
 - Any retailer who knows there are savings to be found but does not know where to start

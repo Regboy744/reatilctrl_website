@@ -32,18 +32,18 @@ const categoryColors: Record<string, 'green' | 'navy' | 'gray'> = {
 
 <BaseLayout
   title="Blog"
-  description="Insights, guides, and news for Irish independent retailers. Learn how to optimise procurement, manage pricing, and protect your margins."
+  description="Implementation insights, guides, and field notes for independent retail groups in Ireland."
 >
   <Hero
-    title="Retail Insights & Guides"
-    subtitle="Practical advice for independent retailers looking to protect margins, save time, and grow smarter."
+    title="Retail Implementation Insights"
+    subtitle="Practical guidance on procurement control, pricing discipline, invoicing automation, and rollout execution."
   />
 
   <section class="py-20 lg:py-28">
     <div class="mx-auto max-w-5xl px-6">
       {
         publishedPosts.length === 0 ? (
-          <div class="rounded-xl border border-navy-100 bg-navy-50 py-16 text-center">
+          <div class="rounded-lg border border-navy-100 bg-navy-50 py-16 text-center">
             <p class="text-lg font-semibold text-navy-700">
               Blog posts coming soon.
             </p>
@@ -57,7 +57,7 @@ const categoryColors: Record<string, 'green' | 'navy' | 'gray'> = {
               <ScrollReveal>
                 <a
                   href={`/blog/${post.id}`}
-                  class="group block rounded-xl border border-navy-100 bg-white p-6 shadow-sm transition-all hover:border-green-200 hover:shadow-md sm:p-8"
+                  class="group block rounded-lg border border-navy-100 bg-white p-6 shadow-sm transition-all hover:border-green-200 hover:shadow-md sm:p-8"
                 >
                   <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div class="flex-1">

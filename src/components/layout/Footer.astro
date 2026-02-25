@@ -2,23 +2,17 @@
 const currentYear = new Date().getFullYear()
 
 const footerLinks = {
-  solutions: [
-    { label: 'Procurement Automation', href: '/solutions/procurement-automation' },
+  implementations: [
+    { label: 'Procurement Workflow', href: '/solutions/procurement-automation' },
     { label: 'Price Management', href: '/solutions/price-management' },
-    { label: 'Invoice Processing', href: '/solutions/invoice-processing' },
-    { label: 'Price Change Automation', href: '/solutions/price-change-automation' },
-    { label: 'Cost Retrieval', href: '/solutions/cost-retrieval' },
-  ],
-  services: [
-    { label: 'Consulting & Analytics', href: '/services/consulting-data-analytics' },
-    { label: 'Systems Integration', href: '/services/systems-integration' },
-    { label: 'Custom Development', href: '/services/custom-development' },
+    { label: 'Invoice Automation', href: '/solutions/invoice-processing' },
+    { label: 'Price Change Rollout', href: '/solutions/price-change-automation' },
   ],
   company: [
     { label: 'About', href: '/about' },
-    { label: 'Blog', href: '/blog' },
+    { label: 'Insights', href: '/blog' },
     { label: 'Case Studies', href: '/case-studies' },
-    { label: 'Pricing', href: '/pricing' },
+    { label: 'Engagement', href: '/pricing' },
     { label: 'Contact', href: '/contact' },
     { label: 'Privacy Policy', href: '/privacy' },
   ],
@@ -27,12 +21,12 @@ const footerLinks = {
 
 <footer class="border-t border-navy-100 bg-navy-950 text-navy-300">
   <div class="mx-auto max-w-7xl px-6 py-16">
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
       <!-- Brand -->
       <div>
         <a href="/" class="flex items-center gap-2">
           <div
-            class="flex h-9 w-9 items-center justify-center rounded-lg bg-green-600"
+            class="flex h-9 w-9 items-center justify-center rounded-md bg-green-600"
           >
             <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9V7l1.5-2h15L21 7v2"/>
@@ -50,40 +44,19 @@ const footerLinks = {
           >
         </a>
         <p class="mt-4 text-sm leading-relaxed text-navy-400">
-          Take control of your retail margins. Automation, analytics, and
-          consulting for independent retailers across Ireland.
+          Retail systems implementation for independent store groups in Ireland.
+          We design, integrate, and roll out the workflows that protect margin.
         </p>
       </div>
 
-      <!-- Solutions -->
+      <!-- Implementations -->
       <div>
         <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-          Solutions
+          Implementations
         </h3>
         <ul class="space-y-3">
           {
-            footerLinks.solutions.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class="text-sm text-navy-400 transition-colors hover:text-white"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Services -->
-      <div>
-        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
-          Services
-        </h3>
-        <ul class="space-y-3">
-          {
-            footerLinks.services.map((link) => (
+            footerLinks.implementations.map((link) => (
               <li>
                 <a
                   href={link.href}

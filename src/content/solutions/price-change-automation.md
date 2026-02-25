@@ -1,49 +1,50 @@
 ---
-title: Price Change Automation
-tagline: Costs change. Your prices should too — automatically.
-summary: Automatically update selling prices across every store when costs change. No more manual repricing. No more margin erosion.
+title: Price Change Rollout
+tagline: Respond to supplier cost changes with speed and control.
+summary: We implement cost-triggered price update workflows, approval rules, and rollback controls across your store network.
 icon: refresh
-problem: When supplier costs change, selling prices need updating across every store. Doing this manually is slow, inconsistent, and leads to margin erosion or customer complaints. Managers waste hours on repricing instead of running the shop.
+problem: Cost changes are frequent, but many groups still update prices manually. Delays and inconsistency between stores lead to margin leakage and avoidable customer confusion, and the financial impact is often discovered too late.
 order: 4
 features:
-  - title: Automatic Price Updates
-    description: When supplier costs change, selling prices update automatically across all your stores — same day, no manual intervention.
-  - title: Rules-Based Pricing
-    description: Gold-tier users get fully automated, rules-based price updates. Set your margin targets and the system handles the rest.
-  - title: Quick Revert
-    description: Made a mistake or need to reverse a batch of changes? Revert to the previous day's prices with one click.
-  - title: Price Management Integration
-    description: Combines with the Price Management service to ensure every automated change aligns with your overall pricing strategy.
+  - title: Change Detection Setup
+    description: We connect cost inputs and configure triggers so price-change events are captured immediately.
+  - title: Rules and Guardrails
+    description: We define margin logic, category-specific rules, and approval thresholds to avoid uncontrolled updates.
+  - title: Deployment Workflow
+    description: We implement batch review and release processes so updates can be pushed quickly across all stores.
+  - title: Rollback and Exception Control
+    description: We include fallback actions and exception paths to reduce operational risk during high-volume updates.
 benefits:
-  - Save hours of manager time per week
-  - Eliminate pricing errors across all stores
-  - Consistent, optimised prices in every location
-  - React to cost changes immediately — not days later
-resultStat: "5+ hrs"
-resultDescription: Manager time saved per week per store. Time that goes back to running the business.
+  - Faster reaction to supplier cost movement
+  - Consistent pricing execution across locations
+  - Lower manual repricing effort for store teams
+  - Stronger margin protection through timely updates
+resultStat: "Same-day"
+resultDescription: Typical target for group-wide pricing updates after implementation.
 ---
 
-## How It Works
+## Implementation Approach
 
-1. **Cost changes are detected** — when supplier prices change, the system picks it up automatically.
-2. **New selling prices are calculated** — based on your margin rules, pricing strategy, or simple markup formulas.
-3. **Prices are applied across all stores** — every location gets the correct new price, simultaneously.
-4. **You review and approve** — or let it run fully automatically on the Gold plan.
+1. **Map current repricing process** - identify delays, bottlenecks, and error points.
+2. **Configure update logic** - implement category and margin rules that match your commercial model.
+3. **Set deployment controls** - define approval, release, and rollback pathways.
+4. **Pilot and train** - validate in selected stores and train operational owners.
+5. **Scale with monitoring** - run across full group with execution and variance tracking.
 
-## Two Modes
+## Operating Modes
 
-### Standard — Assisted
-- Price changes are suggested
-- You review and apply with one click
-- Revert to previous prices at any time
+### Assisted
+- Suggested updates are reviewed before release
+- Suitable where teams want tighter manual control
+- Supports batch approval and quick rollback
 
-### Gold — Fully Automated
-- Rules-based pricing runs automatically
-- Margin targets are maintained without manual intervention
-- Exceptions are flagged for review
+### Rules-Based Automation
+- Approved logic executes updates automatically
+- Exceptions are routed for targeted review
+- Best fit for high-volume, multi-store environments
 
 ## Who Is This For?
 
-- **Store managers** tired of spending hours on manual repricing
-- **Multi-store groups** struggling with inconsistent prices across locations
-- **Retailers with frequent cost changes** — especially fresh, produce, and promotions
+- **Store managers** spending too much time on repricing tasks
+- **Multi-store groups** with inconsistent update timing between locations
+- **Retailers with frequent cost movement** in fresh, produce, and promoted lines

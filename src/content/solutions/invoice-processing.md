@@ -1,34 +1,35 @@
 ---
-title: Invoice Processing
-tagline: Hundreds of invoices. Minutes, not days.
-summary: OCR-powered invoice scanning for Musgrave, Barry, Savage, and O'Reilly. Auto-categorised and ready for bulk upload to your accounting software.
+title: Invoice Automation Implementation
+tagline: Move invoice handling from manual entry to controlled flow.
+summary: We implement OCR invoice processing, supplier mapping, and accounting exports so finance teams spend time on exceptions, not re-keying.
 icon: file
-problem: Entering supplier invoices into accounting software manually is slow, expensive, and error-prone. For groups with multiple stores receiving hundreds of invoices per week, it becomes unmanageable.
+problem: Manual invoice handling does not scale with store count. As volume grows, teams lose time to data entry, reconciliation delays, and inconsistent coding. Most of this loss is invisible until month-end pressure hits finance.
 order: 3
 features:
-  - title: OCR Invoice Scanning
-    description: Scan physical or digital invoices. Our OCR technology extracts every line — supplier, product, quantity, cost, VAT — automatically.
-  - title: Supplier-Specific Support
-    description: Purpose-built for Musgrave, Barry Group, Savage, and O'Reilly invoice formats. Accurate extraction without manual templates.
-  - title: Auto-Categorisation
-    description: Invoice lines are categorised based on Musgrave category codes. Your accounts team gets structured, categorised data — not raw text.
-  - title: Bulk Upload Ready
-    description: Data is formatted for direct bulk upload to Exchequer, Xero, Sage, or any accounting software that supports CSV/bulk import.
+  - title: Invoice Capture and OCR Setup
+    description: We configure intake channels and extraction logic for supplier invoice formats used across your group.
+  - title: Supplier and Category Mapping
+    description: We map invoice lines to consistent categories and account structures so exported data is usable immediately.
+  - title: Exception Workflow
+    description: We implement review queues for mismatches and anomalies, with clear ownership and resolution rules.
+  - title: Accounting Export Integration
+    description: We deliver structured outputs for Exchequer, Xero, Sage, and related finance workflows.
 benefits:
-  - Process hundreds of invoices in minutes instead of days
-  - Eliminate manual data entry errors
-  - Pre-categorised data ready for your accounts
-  - Works with your existing accounting software
-resultStat: "80%"
-resultDescription: Reduction in invoice processing time. What used to take days now takes minutes.
+  - Major reduction in manual invoice effort
+  - Improved data quality and coding consistency
+  - Faster month-end and reconciliation cycles
+  - Better control over invoice discrepancies
+resultStat: "60-80%"
+resultDescription: Typical reduction in manual invoice handling time after implementation.
 ---
 
-## How It Works
+## Implementation Approach
 
-1. **Upload your invoices** — PDF, scan, or photo. Batch upload hundreds at once.
-2. **OCR extracts the data** — every line item is captured: product description, quantity, unit cost, VAT, total.
-3. **Lines are categorised** — using Musgrave category codes, so your data is structured and ready for reporting.
-4. **Export to your accounts** — download a formatted file and bulk upload to Exchequer, Xero, Sage, or any system that accepts structured data.
+1. **Assess invoice flow** - understand document sources, finance requirements, and reconciliation process.
+2. **Configure OCR and mappings** - set extraction rules and category/account alignment.
+3. **Implement exception handling** - define checks for price, quantity, and coding mismatches.
+4. **Integrate exports** - connect outputs to your accounting workflow.
+5. **Train and monitor** - ensure teams can run and maintain the process confidently.
 
 ## Supported Suppliers
 
@@ -41,6 +42,6 @@ Additional suppliers can be added on request.
 
 ## Who Is This For?
 
-- **Accounts teams** spending days per week on manual invoice entry
-- **Multi-store groups** receiving hundreds of invoices weekly
-- **Retailers using Xero, Sage, or Exchequer** who want to streamline their data flow
+- **Accounts teams** spending significant time on manual entry and correction
+- **Multi-store groups** processing high weekly invoice volume
+- **Retailers using Xero, Sage, or Exchequer** who need cleaner, faster finance operations

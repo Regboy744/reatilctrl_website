@@ -6,47 +6,46 @@ import TiltCard from '../interactive/TiltCard.astro'
 
 const plans = [
   {
-    name: 'Standard',
-    description: 'For single stores and small groups getting started.',
-    price: 'Custom',
+    name: 'Diagnostic Sprint',
+    description: 'A focused engagement to map current workflows and prioritise high-impact fixes.',
+    price: 'Fixed Scope',
     features: [
-      'Price Check — compare suppliers automatically',
-      'OCR Invoice Processing',
-      'Savings Dashboard & Reports',
-      'Up to 3 stores',
-      'Email support',
+      'Process and data audit across procurement, pricing, and invoicing',
+      'Gap analysis for tooling, integrations, and team workflow',
+      'Priority matrix with financial impact ranges',
+      '90-day implementation roadmap',
+      'Leadership workshop and next-step recommendation',
     ],
-    cta: { label: 'Get Started', href: '/contact' },
+    cta: { label: 'Book a discovery call', href: '/contact' },
     highlighted: false,
   },
   {
-    name: 'Gold',
-    description: 'For growing groups that want full automation.',
-    price: 'Custom',
+    name: 'Implementation Program',
+    description: 'End-to-end delivery: design, integration, rollout, and adoption support.',
+    price: 'Phase-Based',
     features: [
-      'Everything in Standard',
-      'Price Change Automation',
-      'Cost Retrieval',
-      'Automated ordering',
-      'Up to 15 stores',
-      'Priority support',
+      'Everything in the Diagnostic Sprint',
+      'Workflow design and systems configuration',
+      'Supplier and accounting integrations',
+      'Pilot rollout + phased deployment',
+      'Store training, SOPs, and handover',
+      'Outcome tracking and optimisation checkpoints',
     ],
-    cta: { label: 'Book a Demo', href: '/contact' },
+    cta: { label: 'Request an implementation plan', href: '/contact' },
     highlighted: true,
   },
   {
-    name: 'Enterprise',
-    description: 'For large groups needing full-service solutions.',
-    price: 'Custom',
+    name: 'Advisory Retainer',
+    description: 'Ongoing leadership support after rollout to keep process quality and results high.',
+    price: 'Monthly Retainer',
     features: [
-      'Everything in Gold',
-      'Price Management consulting',
-      'Custom integrations (Xero, Sage, etc.)',
-      'ML-powered product categorisation',
-      'Unlimited stores',
-      'Dedicated account manager',
+      'Performance reviews and savings governance',
+      'Roadmap updates for new stores and new suppliers',
+      'Process tuning and automation expansion',
+      'Leadership advisory for commercial decisions',
+      'Priority support on strategic changes',
     ],
-    cta: { label: 'Contact Us', href: '/contact' },
+    cta: { label: 'Discuss advisory support', href: '/contact' },
     highlighted: false,
   },
 ]
@@ -55,9 +54,9 @@ const plans = [
 <section class="py-20 lg:py-28">
   <div class="mx-auto max-w-7xl px-6">
     <SectionHeading
-      label="Pricing"
-      title="Plans That Scale With Your Business"
-      subtitle="Every plan pays for itself. The more stores you have, the bigger the return."
+      label="Engagement model"
+      title="How we scope and deliver"
+      subtitle="This is implementation consulting, not a software subscription. We scope each engagement to your operating complexity and rollout goals."
     />
 
     <TiltCard class="mt-12 grid gap-8 lg:grid-cols-3">
@@ -65,7 +64,7 @@ const plans = [
         plans.map((plan) => (
           <div
             class:list={[
-              'flex flex-col rounded-xl border p-8 transition-all',
+              'flex flex-col rounded-lg border p-8 transition-all',
               plan.highlighted
                 ? 'border-green-300 bg-green-50 shadow-lg ring-1 ring-green-200 hover:shadow-xl'
                 : 'border-navy-100 bg-white shadow-sm hover:shadow-md hover:border-green-200',
@@ -73,11 +72,11 @@ const plans = [
           >
             <div class="flex items-center gap-3">
               <h3 class="text-xl font-bold text-navy-900">{plan.name}</h3>
-              {plan.highlighted && <Badge variant="green">Most Popular</Badge>}
+              {plan.highlighted && <Badge variant="green">Most popular</Badge>}
             </div>
             <p class="mt-2 text-sm text-navy-600">{plan.description}</p>
             <p class="mt-6 text-3xl font-bold text-navy-900">{plan.price}</p>
-            <p class="text-sm text-navy-500">Tailored to your group size</p>
+            <p class="text-sm text-navy-500">Tailored to your store count and integration depth</p>
 
             <ul class="mt-8 flex-1 space-y-3">
               {plan.features.map((feature) => (

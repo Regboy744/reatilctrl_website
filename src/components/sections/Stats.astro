@@ -18,8 +18,8 @@ interface Props {
 
 const defaultStats: Stat[] = [
   {
-    value: '6-7',
-    label: 'Figure Savings Per Year',
+    value: '3-8%',
+    label: 'Purchasing cost reduction',
     iconAsset: '/images/icons/dollar.svg',
     tone: {
       tile: 'from-emerald-100 via-white to-green-50',
@@ -27,8 +27,8 @@ const defaultStats: Stat[] = [
     },
   },
   {
-    value: '30K+',
-    label: 'Products Compared Daily',
+    value: '2-4',
+    label: 'Weeks to first rollout',
     iconAsset: '/images/icons/selling.svg',
     tone: {
       tile: 'from-sky-100 via-white to-cyan-50',
@@ -36,8 +36,8 @@ const defaultStats: Stat[] = [
     },
   },
   {
-    value: '80%',
-    label: 'Less Time on Invoices',
+    value: '60-80%',
+    label: 'Less invoice admin time',
     iconAsset: '/images/icons/document.svg',
     tone: {
       tile: 'from-violet-100 via-white to-fuchsia-50',
@@ -45,8 +45,8 @@ const defaultStats: Stat[] = [
     },
   },
   {
-    value: '100%',
-    label: 'Price Accuracy Across Stores',
+    value: '1',
+    label: 'Shared operating model across stores',
     iconAsset: '/images/icons/equality.svg',
     tone: {
       tile: 'from-teal-100 via-white to-cyan-50',
@@ -59,8 +59,8 @@ const { stats = defaultStats } = Astro.props
 ---
 
 <section class="relative py-6 lg:py-8 xl:py-9">
-  <div class="mx-auto w-full px-7 lg:px-8">
-    <div class="hero-gradient relative overflow-hidden rounded-[2rem] border border-navy-800/90 px-7 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-14 xl:py-12">
+  <div class="mx-auto w-full px-3">
+    <div class="hero-gradient relative overflow-hidden rounded-xl border border-navy-800/90 px-4 py-8 sm:px-9 sm:py-9 lg:px-12 lg:py-11 xl:px-14 xl:py-12">
       <div class="hero-dot-grid pointer-events-none absolute inset-0" />
       <div
         class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-[0.08]"
@@ -73,8 +73,8 @@ const { stats = defaultStats } = Astro.props
 
       <div class="relative z-10">
         <SectionHeading
-          title="Results That Speak for Themselves"
-          subtitle="Typical client outcomes from the first rollout period. Final impact depends on your store count and purchase volume."
+          title="Typical implementation outcomes"
+          subtitle="Results vary by store count, supplier mix, and execution discipline, but these are common first-phase gains."
           dark
         />
 

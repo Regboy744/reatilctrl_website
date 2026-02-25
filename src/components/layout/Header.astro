@@ -2,11 +2,10 @@
 import MobileNav from '../interactive/MobileNav.vue'
 
 const navLinks = [
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Services', href: '/services' },
+  { label: 'Core Implementations', href: '/solutions' },
+  { label: 'Engagement', href: '/pricing' },
   { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Insights', href: '/blog' },
   { label: 'About', href: '/about' },
 ]
 ---
@@ -18,7 +17,7 @@ const navLinks = [
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2">
       <div
-        class="flex h-9 w-9 items-center justify-center rounded-lg bg-green-600"
+        class="flex h-9 w-9 items-center justify-center rounded-md bg-green-600"
       >
         <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9V7l1.5-2h15L21 7v2"/>
@@ -53,16 +52,10 @@ const navLinks = [
     <!-- Desktop CTA -->
     <div class="hidden items-center gap-4 lg:flex">
       <a
-        href="https://app.retailctrl.com"
-        class="text-sm font-medium text-navy-600 transition-colors hover:text-navy-900"
-      >
-        Sign In
-      </a>
-      <a
         href="/contact"
-        class="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+        class="rounded-md bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-700"
       >
-        Book a Demo
+        Book a strategy call
       </a>
     </div>
 

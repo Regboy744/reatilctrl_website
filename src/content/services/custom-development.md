@@ -1,13 +1,13 @@
 ---
 title: Custom Software Development
-summary: Bespoke web applications and desktop software built for your specific retail operations.
+summary: Bespoke applications and utilities built to support your specific retail processes, controls, and reporting needs.
 icon: code
 order: 3
 ---
 
 ## Built for Your Business. Not the Other Way Around.
 
-Off-the-shelf software works for generic problems. But retail operations have specific workflows, edge cases, and requirements that generic tools cannot handle. When you need something purpose-built, we build it.
+Off-the-shelf software handles generic tasks. Retail operations often need specific workflows and controls that require custom build. When implementation gaps appear, we develop what is missing.
 
 ### What We Build
 
@@ -22,11 +22,11 @@ For workflows that need to run locally — in-store or at head office. Native pe
 1. **Understand the problem** — we work with you to define exactly what the software needs to do. No assumptions.
 2. **Design the solution** — wireframes, data models, and technical architecture — before a line of code is written.
 3. **Build iteratively** — you see working software early and often. Feedback shapes the final product.
-4. **Deploy and support** — we handle hosting, updates, and ongoing maintenance.
+4. **Deploy and support** — we handle rollout, updates, and ongoing maintenance.
 
 ### Why Us?
 
-We are not a generic software agency. We understand retail — the suppliers, the margins, the day-to-day operations. That domain knowledge means we build the right thing, faster.
+We are not a generic software agency. We work at the intersection of retail operations and technical delivery, which means we build practical tools that fit your process.
 
 ### Examples
 

@@ -20,51 +20,49 @@ interface Props {
 const defaultProblems: PainPoint[] = [
   {
     step: '01',
-    title: 'Overpaying Suppliers',
+    title: 'Buying decisions are fragmented',
     description:
-      'Without comparing every product across every supplier, you are guaranteed to be overpaying. With thousands of products, doing this manually is impossible.',
-    impact: 'Margin leak: avoidable overspend on daily orders',
+      'Teams place orders under time pressure across multiple supplier portals. Without one shared process, each store ends up making different buying decisions.',
+    impact: 'Hidden cost: the same basket gets bought at different prices',
     image: '/images/problem-supplier-price-map.svg',
     imageAlt:
       'Retail dashboard mockup comparing supplier prices across products and highlighting the cheapest options.',
-    ctaLabel: 'View procurement automation',
+    ctaLabel: 'See procurement implementation',
     ctaHref: '/solutions/procurement-automation',
   },
   {
     step: '02',
-    title: 'Wrong Selling Prices',
+    title: 'Price updates happen too slowly',
     description:
-      'One missed price change means lost profit - or lost customers to the competition down the road. Multiply that across every store and the damage adds up fast.',
-    impact: 'Revenue risk: margin erosion and lost basket share',
+      'Supplier costs move every week, but updates are often manual. The delay quietly eats margin and creates inconsistent shelf prices across locations.',
+    impact: 'Hidden cost: margins drop before anyone notices',
     image: '/images/problem-price-risk-monitor.svg',
     imageAlt:
       'Pricing monitor mockup with alerts for missed updates and margin risk by category.',
-    ctaLabel: 'View price management',
+    ctaLabel: 'See pricing implementation',
     ctaHref: '/solutions/price-management',
   },
   {
     step: '03',
-    title: 'Hours Wasted on Paperwork',
+    title: 'Invoice admin takes over finance time',
     description:
-      'Manually keying invoices into accounting software, line by line. One store is tedious. Ten stores is a full-time job nobody wants.',
-    impact: 'Time drain: admin work replaces high-value store operations',
+      'Accounts teams still re-key invoice lines, chase discrepancies, and patch exports for finance systems. As store count grows, this becomes unmanageable quickly.',
+    impact: 'Hidden cost: finance time shifts from control to data entry',
     image: '/images/problem-invoice-processing-flow.svg',
     imageAlt:
       'Invoice workflow mockup showing OCR extraction and automatic line matching into accounting fields.',
-    ctaLabel: 'View invoice processing',
+    ctaLabel: 'See invoice implementation',
     ctaHref: '/solutions/invoice-processing',
   },
   {
     step: '04',
-    title: 'No Visibility Across Your Group',
+    title: 'No shared view across the group',
     description:
-      'If you run multiple stores, you are likely making the same costly mistakes in every location - without even knowing it.',
-    impact: 'Control gap: no single view of costs, pricing, and trends',
+      'Head office cannot reliably see what is happening across stores in one place. Most teams only notice this when monthly numbers are already off.',
+    impact: 'Control gap: weak visibility slows action and accountability',
     image: '/images/problem-group-visibility-board.svg',
     imageAlt:
       'Multi-store analytics board mockup with KPIs and alerts by location.',
-    ctaLabel: 'View analytics service',
-    ctaHref: '/services/consulting-data-analytics',
   },
 ]
 
@@ -77,8 +75,8 @@ const totalSteps = String(problems.length).padStart(2, '0')
     <div class="max-w-3xl lg:max-w-4xl">
       <SectionHeading
         label="The problem"
-        title="The Hidden Cost of Running Retail"
-        subtitle="These problems cost Irish retailers millions every year. Most do not even realise how much they are losing."
+        title="Where retail margin leaks really start"
+        subtitle="Most losses come from process gaps, not lack of effort. Many teams only see the problem after the month closes. We implement the workflows that stop those leaks at the source."
         align="left"
       />
     </div>
@@ -103,12 +101,12 @@ const totalSteps = String(problems.length).padStart(2, '0')
             {problem.ctaHref && (
               <div class="mt-6">
                 <Button href={problem.ctaHref} size="sm">
-                  {problem.ctaLabel || 'View related solution'}
+                  {problem.ctaLabel || 'View related implementation'}
                 </Button>
               </div>
             )}
 
-            <figure class="mt-8 overflow-hidden rounded-2xl border border-navy-100 bg-white/75 shadow-[0_22px_55px_-34px_rgba(16,42,67,0.45)]">
+            <figure class="mt-8 overflow-hidden rounded-lg border border-navy-100 bg-white/75 shadow-[0_22px_55px_-34px_rgba(16,42,67,0.45)]">
               <img
                 src={problem.image}
                 alt={problem.imageAlt}
@@ -154,7 +152,7 @@ const totalSteps = String(problems.length).padStart(2, '0')
                     {problem.ctaHref && (
                       <div class="mt-6">
                         <Button href={problem.ctaHref} size="sm">
-                          {problem.ctaLabel || 'View related solution'}
+                          {problem.ctaLabel || 'View related implementation'}
                         </Button>
                       </div>
                     )}
@@ -178,7 +176,7 @@ const totalSteps = String(problems.length).padStart(2, '0')
           </div>
 
           <div class="relative">
-            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white ring-1 ring-navy-100/80 shadow-[0_24px_58px_-34px_rgba(16,42,67,0.45)]">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-white ring-1 ring-navy-100/80 shadow-[0_24px_58px_-34px_rgba(16,42,67,0.45)]">
               {
                 problems.map((problem, index) => (
                   <figure
