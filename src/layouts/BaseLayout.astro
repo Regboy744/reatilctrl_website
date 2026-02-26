@@ -72,6 +72,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site)
     <Footer />
     <div id="modal-root"></div>
     <FloatingWhatsAppButton client:load />
-    <CookieConsent client:idle />
+    <CookieConsent client:only="vue" />
   </body>
 </html>

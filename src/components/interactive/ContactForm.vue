@@ -155,7 +155,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 
-const DEFAULT_SUPABASE_URL = 'https://uljnnybgvsxvzafunpri.supabase.co'
+const DEFAULT_SUPABASE_URL = 'https://whgeqsgbgypsxvatxwiq.supabase.co'
 const configuredEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT?.trim()
 const configuredSupabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL?.trim()
 const supabaseBaseUrl = (configuredSupabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/$/, '')

@@ -155,6 +155,50 @@ Deno.serve(async (req: Request) => {
       return jsonResponse(500, { error: "Failed to save submission" }, corsHeaders)
     }
 
+    // Send email notification via Resend
+    const resendApiKey = Deno.env.get("RESEND_API_KEY")
+    const notifyEmail = Deno.env.get("NOTIFY_EMAIL") || "info@retailctrl.com"
+
+    if (resendApiKey) {
+      try {
+        const emailHtml = `
+          <h2>New Contact Form Submission</h2>
+          <table style="border-collapse:collapse;width:100%;max-width:600px;font-family:sans-serif;">
+            <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Name</td><td style="padding:8px;border:1px solid #ddd;">${name}</td></tr>
+            <tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Email</td><td style="padding:8px;border:1px solid #ddd;"><a href="mailto:${email}">${email}</a></td></tr>
+            ${company ? `<tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Company</td><td style="padding:8px;border:1px solid #ddd;">${company}</td></tr>` : ""}
+            ${stores ? `<tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Stores</td><td style="padding:8px;border:1px solid #ddd;">${stores}</td></tr>` : ""}
+            ${interest ? `<tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Interest</td><td style="padding:8px;border:1px solid #ddd;">${interest}</td></tr>` : ""}
+            ${message ? `<tr><td style="padding:8px;border:1px solid #ddd;font-weight:bold;">Message</td><td style="padding:8px;border:1px solid #ddd;">${message}</td></tr>` : ""}
+          </table>
+          <p style="color:#666;font-size:12px;margin-top:16px;">Submitted at ${new Date().toISOString()}</p>
+        `
+
+        const resendRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${resendApiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: "Retail Ctrl <notifications@retailctrl.com>",
+            to: [notifyEmail],
+            subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
+            html: emailHtml,
+            reply_to: email,
+          }),
+        })
+
+        if (!resendRes.ok) {
+          const errBody = await resendRes.text()
+          console.error("Resend email failed", resendRes.status, errBody)
+        }
+      } catch (emailError) {
+        // Log but don't fail the request — the submission is already saved
+        console.error("Email notification failed", emailError)
+      }
+    }
+
     return jsonResponse(
       200,
       {

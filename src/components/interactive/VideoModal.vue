@@ -105,7 +105,7 @@
     </div>
 
     <!-- Modal overlay -->
-    <Teleport to="#modal-root">
+    <Teleport v-if="isMounted" to="#modal-root">
       <Transition name="modal">
         <div
           v-if="isOpen"
@@ -162,6 +162,7 @@ const props = withDefaults(
 )
 
 const isOpen = ref(false)
+const isMounted = ref(false)
 
 const embedUrl = computed(() => {
   if (!props.vimeoId) return ''
@@ -185,6 +186,7 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  isMounted.value = true
   document.addEventListener('keydown', onKeydown)
 })
 
